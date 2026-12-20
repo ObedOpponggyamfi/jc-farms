@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b5e20"><title>JC Farms</title>
+<link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JC Farms"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>:root{--g1:#1b5e20;--g2:#2e7d32;--g3:#e8f5e9;--ink:#1d2a1f;--mut:#667366;--bg:#f3f6f1;--card:#fff;--line:#dfe6dc;--red:#c62828;--amb:#ef6c00;--blue:#1565c0;--pink:#ec407a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;-webkit-text-size-adjust:100%;touch-action:manipulation;overscroll-behavior:none;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;font-size:16px}
+#app{display:flex;flex-direction:column;height:100%;height:100dvh;max-width:720px;margin:0 auto;background:var(--bg)}
+header{background:var(--g1);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:10px;flex:0 0 auto}
+header h1{font-size:18px;margin:0;flex:1;font-weight:700;letter-spacing:.2px}
+header .who{font-size:12px;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:99px;white-space:nowrap}
+main{flex:1 1 auto;overflow-y:auto;padding:12px 12px 90px;-webkit-overflow-scrolling:touch}
+nav#nav{flex:0 0 auto;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav#nav button{flex:1;border:0;background:none;padding:8px 2px 7px;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px}
+nav#nav button span{font-size:21px;line-height:1}
+nav#nav button.on{color:var(--g1);font-weight:700}
+nav#nav button.on span{transform:scale(1.12)}
+.card{background:var(--card);border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.card h3{margin:0 0 8px;font-size:15px}
+.card h3 small{font-weight:400;color:var(--mut);margin-left:6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tile{background:var(--card);border-radius:14px;padding:12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.tile .k{font-size:12px;color:var(--mut)}
+.tile .v{font-size:20px;font-weight:700;margin-top:2px;word-break:break-word}
+.tile.g{background:var(--g3)}
+.tile .s{font-size:11px;color:var(--mut);margin-top:2px}
+.neg{color:var(--red)}.pos{color:var(--g2)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-size:14px;white-space:nowrap;color:var(--ink);min-height:38px}
+.tabs button.on{background:var(--g2);color:#fff;border-color:var(--g2);font-weight:600}
+.row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .m{flex:1;min-width:0}
+.row .t{font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.row .s{font-size:12.5px;color:var(--mut);margin-top:1px;overflow-wrap:anywhere}
+.row .r{text-align:right;font-weight:700;font-size:15px;white-space:nowrap}
+.row.tap{cursor:pointer}
+.ico{width:38px;height:38px;border-radius:50%;background:var(--g3);display:flex;align-items:center;justify-content:center;font-size:19px;flex:0 0 auto}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:#eceff1;color:#455a64;margin-left:6px;vertical-align:middle}
+.badge.red{background:#ffebee;color:var(--red)}.badge.amb{background:#fff3e0;color:var(--amb)}.badge.grn{background:var(--g3);color:var(--g1)}.badge.blu{background:#e3f2fd;color:var(--blue)}
+.btn{white-space:nowrap;border:0;border-radius:12px;background:var(--g2);color:#fff;font-size:15px;font-weight:600;padding:11px 16px;min-height:44px}
+.btn.sec{background:#fff;color:var(--g1);border:1px solid var(--g2)}
+.btn.red{background:var(--red)}.btn.sm{padding:6px 12px;min-height:34px;font-size:13px;border-radius:10px}
+.btn.blk{width:100%}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.fab{position:fixed;right:max(16px,calc(50vw - 344px));bottom:76px;width:56px;height:56px;border-radius:50%;background:var(--g2);color:#fff;border:0;font-size:30px;box-shadow:0 3px 10px rgba(0,0,0,.3);z-index:5;line-height:1}
+.empty{text-align:center;color:var(--mut);padding:26px 10px;font-size:14px}
+.bar{height:8px;background:#e9eee7;border-radius:99px;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--g2)}
+.bar i.over{background:var(--red)}
+.alert{border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px;display:flex;gap:8px;align-items:flex-start}
+.alert.w{background:#fff3e0;color:#7a3e00}.alert.e{background:#ffebee;color:#8e1c1c}.alert.i{background:#e3f2fd;color:#0d47a1}
+.alert button{margin-left:auto}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+#modal.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:720px;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:16px 16px 22px}
+.sheet h2{margin:0 0 12px;font-size:18px;display:flex;align-items:center}
+.sheet h2 button{margin-left:auto;border:0;background:#eef2ec;border-radius:50%;width:34px;height:34px;font-size:18px}
+label.f{display:block;margin:0 0 12px;font-size:13px;color:var(--mut);font-weight:600}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:4px;font-size:16px;padding:11px 12px;border:1px solid #cfd8cc;border-radius:10px;background:#fbfdfb;color:var(--ink);font-family:inherit}
+label.f textarea{min-height:76px}
+label.f.ck{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);font-weight:500}
+label.f.ck input{width:22px;height:22px;margin:0}
+label.f .hint{font-weight:400;font-size:12px;color:var(--mut);margin-top:3px}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#263238;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;display:none;z-index:40;max-width:90vw;text-align:center}
+.login{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:24px;gap:14px;max-width:420px;margin:0 auto}
+.login .logo{width:84px;height:84px;border-radius:22px;background:var(--g1);display:flex;align-items:center;justify-content:center;font-size:46px;margin:0 auto}
+.login h1{text-align:center;margin:0;font-size:24px;color:var(--g1)}
+.login p{text-align:center;margin:0;color:var(--mut);font-size:14px}
+.pinrow{display:flex;gap:10px;justify-content:center}
+.pinrow input{width:100%;text-align:center;font-size:26px;letter-spacing:10px}
+.check{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.check:last-child{border-bottom:0}
+.check input{width:26px;height:26px;flex:0 0 auto}
+.check.done .t{text-decoration:line-through;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid .ph{aspect-ratio:1;border-radius:10px;overflow:hidden;background:#dfe6dc;position:relative}
+.grid .ph img{width:100%;height:100%;object-fit:cover}
+.grid .ph b{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:500;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.quick button{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 8px;font-size:14px;font-weight:600;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;min-height:78px}
+.quick button span{font-size:26px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td,table.t th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+table.t td:last-child,table.t th:last-child{text-align:right}
+table.t tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+pre.rep{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f6f8f5;border-radius:10px;padding:12px;margin:0;overflow-wrap:anywhere}
+.note{font-size:12.5px;color:var(--mut);margin:6px 0}
+a.lnk{color:var(--blue);text-decoration:none;font-weight:600}
+</style></head><body>
+<div id="login" style="display:none"></div>
+<div id="app" style="display:none">
+<header><button id="back" data-a="go" data-r="more" style="display:none;background:none;border:0;color:#fff;font-size:24px;padding:0 6px 0 0">←</button><h1 id="title">JC Farms</h1><span class="who" id="who"></span></header>
+<main id="main"></main><nav id="nav"></nav></div>
+<div id="modal"></div><div id="toast"></div>
+<script>'use strict';
+/* ============ JC Farms core: utilities, storage, merge, auth ============ */
+const LS_KEY = 'jcfarms.state.v1';
+const LS_LAST = 'jcfarms.lastuser';
+const COLS = ['users','partners','contributions','tx','budget','animals','events','litters','pens','stock','stockMoves','customers','orders','inbox','visitors','hygiene','taskDefs','taskLogs','photos'];
+
+const $ = s => document.querySelector(s);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const z2 = n => String(n).padStart(2, '0');
+const fmtISO = d => d.getFullYear() + '-' + z2(d.getMonth() + 1) + '-' + z2(d.getDate());
+const today = () => fmtISO(new Date());
+const addDays = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + Number(n)); return fmtISO(d); };
+const daysBetween = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
+const fdate = iso => { if (!iso) return '—'; const d = new Date(iso + 'T12:00:00'); return isNaN(d) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+const fshort = iso => { if (!iso) return '—'; const d = new Date(iso + 'T12:00:00'); return isNaN(d) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
+const num = v => { const n = parseFloat(String(v).replace(/,/g, '')); return isNaN(n) ? 0 : n; };
+const money = n => 'GH₵ ' + (Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sum = (arr, f) => arr.reduce((a, x) => a + (Number(f(x)) || 0), 0);
+const cmpDesc = (f) => (a, b) => (f(a) < f(b) ? 1 : f(a) > f(b) ? -1 : 0);
+const cmpAsc = (f) => (a, b) => (f(a) < f(b) ? -1 : f(a) > f(b) ? 1 : 0);
+
+/* simple non-cryptographic hash: PIN is a convenience lock, not strong security */
+function hashPin(pin, salt) {
+  const str = salt + ':' + pin; let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) { const ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+
+/* ---------------- state ---------------- */
+const DEFAULT_CFG = { gest: 114, heat: 21, preg: 28, moveBefore: 7, wean: 28, iron: 3, rebreed: 5, phase: 'early', capAsExpense: false, backupAt: 0 };
+function blankState() {
+  const s = { meta: { farm: 'JC Farms', deviceId: uid(), created: Date.now(), upd: Date.now(), cfg: Object.assign({}, DEFAULT_CFG) } };
+  COLS.forEach(c => s[c] = []);
+  return s;
+}
+let S = null;
+function loadState() {
+  try { const raw = localStorage.getItem(LS_KEY); if (raw) { S = JSON.parse(raw); } } catch (e) { S = null; }
+  if (!S || !S.meta) S = blankState();
+  COLS.forEach(c => { if (!Array.isArray(S[c])) S[c] = []; });
+  S.meta.cfg = Object.assign({}, DEFAULT_CFG, S.meta.cfg || {});
+}
+let saveTimer = null;
+function save() { clearTimeout(saveTimer); saveTimer = setTimeout(flushSave, 250); }
+function flushSave() {
+  clearTimeout(saveTimer);
+  try { localStorage.setItem(LS_KEY, JSON.stringify(S)); }
+  catch (e) { toast('Could not save: phone storage may be full'); }
+}
+window.flushSave = flushSave;
+document.addEventListener('visibilitychange', () => { if (document.hidden) flushSave(); });
+
+const live = col => S[col].filter(x => !x.del);
+const byId = (col, id) => S[col].find(x => x.id === id && !x.del);
+const nm = (col, id, f) => { const r = byId(col, id); return r ? (r[f || 'name'] || '?') : '—'; };
+function put(col, rec) {
+  const isNew = !rec.id;
+  if (isNew) { rec.id = uid(); rec.at = Date.now(); rec.by = ME ? ME.name : ''; }
+  rec.upd = Date.now(); rec.ub = ME ? ME.name : '';
+  const i = S[col].findIndex(x => x.id === rec.id);
+  if (i < 0) S[col].push(rec); else S[col][i] = rec;
+  save(); return rec;
+}
+function del(col, id) { const r = S[col].find(x => x.id === id); if (r) { r.del = 1; r.upd = Date.now(); save(); } }
+function touchMeta() { S.meta.upd = Date.now(); save(); }
+
+/* merge an imported backup into this device (newest edit of each record wins) */
+function mergeState(inc) {
+  let added = 0, updated = 0;
+  COLS.forEach(c => {
+    (inc[c] || []).forEach(r => {
+      if (!r || !r.id) return;
+      const i = S[c].findIndex(x => x.id === r.id);
+      if (i < 0) { S[c].push(r); added++; }
+      else if ((r.upd || 0) > (S[c][i].upd || 0)) { S[c][i] = r; updated++; }
+    });
+  });
+  if (inc.meta && (inc.meta.upd || 0) > (S.meta.upd || 0)) {
+    S.meta.farm = inc.meta.farm || S.meta.farm;
+    S.meta.cfg = Object.assign({}, DEFAULT_CFG, inc.meta.cfg || {}, { backupAt: S.meta.cfg.backupAt });
+    S.meta.upd = inc.meta.upd;
+  }
+  save(); return { added, updated };
+}
+function parseBackup(text) {
+  let o; try { o = JSON.parse(text); } catch (e) { throw new Error('That is not a valid JC Farms backup.'); }
+  if (!o || o.app !== 'jcfarms' || !o.data) throw new Error('That file is not a JC Farms backup.');
+  return o.data;
+}
+function backupJSON() {
+  return JSON.stringify({ app: 'jcfarms', v: 1, exportedAt: new Date().toISOString(), by: ME ? ME.name : '', data: S });
+}
+
+/* ---------------- native bridge (with browser fallback) ---------------- */
+function safeName(n) { return String(n).replace(/[^A-Za-z0-9._-]/g, '_'); }
+function shareText(text) {
+  if (window.AndroidBridge) { window.AndroidBridge.shareText(text); return; }
+  if (navigator.share) { navigator.share({ text }).catch(() => { }); return; }
+  copyText(text);
+}
+function copyText(text) {
+  try { navigator.clipboard.writeText(text).then(() => toast('Copied. Paste it in WhatsApp'), () => toast('Could not copy')); }
+  catch (e) { toast('Could not copy'); }
+}
+function downloadFile(name, mime, content) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([content], { type: mime })); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); }, 1000);
+}
+function shareFile(name, mime, content) {
+  name = safeName(name);
+  if (window.AndroidBridge) { window.AndroidBridge.shareFile(name, mime, content); return; }
+  /* iPhone and desktop browsers: the share sheet accepts plain text files, so JSON goes as text/plain */
+  try {
+    const f = new File([content], name, { type: mime === 'application/json' ? 'text/plain' : mime });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) {
+      navigator.share({ files: [f], title: name }).catch(e => { if (!e || e.name !== 'AbortError') downloadFile(name, mime, content); });
+      return;
+    }
+  } catch (e) { /* fall through to download */ }
+  downloadFile(name, mime, content);
+}
+
+/* ---------------- auth & permissions ---------------- */
+let ME = null;
+const ROLES = { manager: 'Manager', partner: 'Partner', worker: 'Worker' };
+const PERMS = { partner: ['inbox'], worker: ['tasks', 'events', 'use', 'visitors', 'hygiene', 'photos'] };
+function can(k) { if (!ME) return false; if (ME.role === 'manager') return true; return (PERMS[ME.role] || []).indexOf(k) >= 0; }
+function checkPin(user, pin) { return user.pin === hashPin(pin, user.id); }
+function makeUser(name, role, pin) { const u = { id: uid(), name, role, at: Date.now() }; u.pin = hashPin(pin, u.id); return u; }
+
+'use strict';
+/* ============ JC Farms domain logic ============ */
+const OUT_CATS = ['Land', 'Construction', 'Water, power & drainage', 'Equipment', 'Livestock purchase', 'Feed', 'Vet & drugs', 'Labour', 'Transport', 'Registration & legal', 'Marketing', 'App & technology', 'Other'];
+const IN_CATS = ['Piglet sales', 'Pig sales', 'Breeding stock', 'Advice & other income'];
+/* capital items are not deducted when sharing profit (unless switched on in Settings) */
+const CAPITAL_CATS = ['Land', 'Construction', 'Water, power & drainage', 'Equipment', 'Livestock purchase', 'Registration & legal', 'App & technology'];
+const OPEX_CATS = OUT_CATS.filter(c => CAPITAL_CATS.indexOf(c) < 0 && c !== 'Other' && c !== 'Marketing');
+const EVENT_TYPES = ['Service', 'Heat check', 'Pregnancy check', 'Farrowing', 'Weaning', 'Iron injection', 'Vaccination', 'Deworming', 'Treatment', 'Vet visit', 'Weight', 'Piglet death', 'Death', 'Sold', 'Note'];
+const HEALTH_TYPES = ['Iron injection', 'Vaccination', 'Deworming', 'Treatment', 'Vet visit', 'Weight'];
+const EV_ICON = { Service: '💞', 'Heat check': '🌡️', 'Pregnancy check': '🔍', Farrowing: '🐽', Weaning: '🍼', 'Iron injection': '💉', Vaccination: '💉', Deworming: '💊', Treatment: '💊', 'Vet visit': '🩺', Weight: '⚖️', 'Piglet death': '🕯️', Death: '🕯️', Sold: '🤝', Note: '📝' };
+const DEFAULT_TASKS = ['Morning feeding', 'Fresh water in every pen', 'Clean pens and veranda', 'Check drainage and waste area', 'Refresh foot dip / disinfectant', 'Check every pig for signs of sickness', 'Evening feeding'];
+
+/* ---------- money ---------- */
+function totals(from, to) {
+  const inR = d => (!from || d >= from) && (!to || d <= to);
+  const tx = live('tx').filter(t => inR(t.date));
+  const income = sum(tx.filter(t => t.type === 'in'), t => t.amount);
+  const spent = sum(tx.filter(t => t.type === 'out'), t => t.amount);
+  const contrib = sum(live('contributions').filter(c => inR(c.date)), c => c.amount);
+  return { income, spent, contrib, tx };
+}
+function cashBalance() { const t = totals(); return t.contrib + t.income - t.spent; }
+function spentByCat(from, to) {
+  const m = {}; totals(from, to).tx.filter(t => t.type === 'out').forEach(t => { m[t.cat] = (m[t.cat] || 0) + Number(t.amount); }); return m;
+}
+function partnerPaid(pid) { return sum(live('contributions').filter(c => c.partnerId === pid), c => c.amount); }
+function orderTotal(o) { return num(o.qty) * num(o.unitPrice); }
+function orderPaid(o) { return sum(live('tx').filter(t => t.orderId === o.id), t => t.amount); }
+
+function profitReport(year) {
+  const from = year + '-01-01', to = year + '-12-31', cfg = S.meta.cfg;
+  const t = totals(from, to);
+  const sp = spentByCat(from, to);
+  let ded = 0;
+  Object.keys(sp).forEach(c => { if (cfg.capAsExpense || CAPITAL_CATS.indexOf(c) < 0) ded += sp[c]; });
+  return { income: t.income, ded, gross: t.income - ded, cap: Object.keys(sp).filter(c => CAPITAL_CATS.indexOf(c) >= 0).reduce((a, c) => a + sp[c], 0) };
+}
+function splitProfit(net, phase) {
+  if (net <= 0) return [];
+  if (phase === 'early') return [['Reinvested in JC Farms', .9], ['Founders', .1]].map(x => [x[0], x[1], net * x[1]]);
+  return [['New business (mobile money)', .5], ['Christian missions and evangelism', .2], ['Reinvestment in JC Farms', .2], ['Founders', .1]].map(x => [x[0], x[1], net * x[1]]);
+}
+function costPerWeaned() {
+  const weaned = sum(live('litters'), l => l.weaned || 0);
+  if (!weaned) return null;
+  const opex = sum(live('tx').filter(t => t.type === 'out' && OPEX_CATS.indexOf(t.cat) >= 0), t => t.amount);
+  return { weaned, opex, per: opex / weaned };
+}
+
+/* ---------- animals & breeding ---------- */
+const isSow = a => a.sex === 'Female';
+const isBoar = a => a.sex === 'Male';
+function animalEvents(aid) {
+  return live('events').filter(e => e.animalId === aid).sort((x, y) => x.date < y.date ? -1 : x.date > y.date ? 1 : (x.upd || 0) - (y.upd || 0));
+}
+function sowInfo(a) {
+  const ev = animalEvents(a.id); let svc = null, nursing = null, lastWean = null;
+  ev.forEach(e => {
+    if (e.type === 'Service') { svc = e; }
+    else if (e.type === 'Farrowing') { svc = null; nursing = e; }
+    else if (e.type === 'Weaning') { nursing = null; lastWean = e; }
+    else if (svc && ((e.type === 'Pregnancy check' && e.result === 'Negative') || (e.type === 'Heat check' && e.result === 'Returned to heat'))) { svc = null; }
+  });
+  const c = S.meta.cfg;
+  if (svc) return { state: 'Served', svc, due: addDays(svc.date, c.gest), text: 'Served ' + fshort(svc.date) + ', due ' + fshort(addDays(svc.date, c.gest)) };
+  if (nursing) return { state: 'Nursing', nursing, text: 'Nursing since ' + fshort(nursing.date) };
+  return { state: 'Open', lastWean, text: lastWean ? 'Open since weaning ' + fshort(lastWean.date) : 'Open' };
+}
+function activeAnimals() { return live('animals').filter(a => a.status === 'Active'); }
+function pigletsAlive() { return sum(live('litters'), l => l.alive || 0); }
+
+/* reminders are computed from records, never typed in */
+function reminders() {
+  const c = S.meta.cfg, out = [], T = today();
+  const has = (ev, after, types, extra) => ev.some(e => e.date >= after && types.indexOf(e.type) >= 0 && (!extra || extra(e)));
+  activeAnimals().filter(isSow).forEach(a => {
+    const ev = animalEvents(a.id), info = sowInfo(a);
+    if (info.state === 'Served') {
+      const s = info.svc.date;
+      if (!has(ev, s, ['Heat check'], e => e.upd >= info.svc.upd)) out.push({ date: addDays(s, c.heat), text: 'Heat-return check', animal: a, type: 'Heat check' });
+      if (!has(ev, s, ['Pregnancy check'], e => e.upd >= info.svc.upd)) out.push({ date: addDays(s, c.preg), text: 'Pregnancy check', animal: a, type: 'Pregnancy check' });
+      out.push({ date: addDays(s, c.gest - c.moveBefore), text: 'Move to farrowing pen', animal: a, type: 'Note', note: 'Moved to farrowing pen' });
+      out.push({ date: info.due, text: 'Farrowing due', animal: a, type: 'Farrowing' });
+    } else if (info.state === 'Nursing') {
+      const lit = live('litters').filter(l => l.sowId === a.id && !l.weanDate).sort(cmpDesc(l => l.farrowDate))[0];
+      out.push({ date: addDays(info.nursing.date, c.wean), text: 'Weaning due', animal: a, type: 'Weaning', litter: lit });
+    } else if (info.lastWean) {
+      out.push({ date: addDays(info.lastWean.date, c.rebreed), text: 'Watch for heat / rebreed', animal: a, type: 'Service' });
+    }
+  });
+  live('litters').forEach(l => {
+    const done = live('events').some(e => e.litterId === l.id && e.type === 'Iron injection');
+    if (!done && !l.weanDate && l.alive > 0) out.push({ date: addDays(l.farrowDate, c.iron), text: 'Piglet iron injection', litter: l, type: 'Iron injection' });
+  });
+  live('events').filter(e => e.next && !e.nextDone).forEach(e => {
+    out.push({ date: e.next, text: (e.type === 'Note' ? 'Follow-up' : e.type + ' follow-up') + (e.note ? ': ' + e.note : ''), animal: byId('animals', e.animalId), litter: byId('litters', e.litterId), type: e.type === 'Note' ? 'Note' : e.type, srcEvent: e });
+  });
+  out.forEach(r => { r.overdue = r.date < T; r.days = daysBetween(T, r.date); });
+  return out.sort(cmpAsc(r => r.date));
+}
+function lowStock() { return live('stock').filter(s => s.reorder > 0 && stockQty(s.id) <= s.reorder); }
+function stockQty(id) { return sum(live('stockMoves').filter(m => m.itemId === id), m => m.qty); }
+function litterLabel(l) { return nm('animals', l.sowId, 'tag') + ' · ' + fshort(l.farrowDate); }
+function dueText(r) { return r.overdue ? Math.abs(r.days) + 'd overdue' : (r.days === 0 ? 'today' : 'in ' + r.days + 'd'); }
+function waLink(phone) { let p = String(phone || '').replace(/\D/g, ''); if (p.startsWith('0')) p = '233' + p.slice(1); return 'https://wa.me/' + p; }
+function telLink(phone) { return 'tel:' + String(phone || '').replace(/[^\d+]/g, ''); }
+function backupAgeDays() { const t = S.meta.cfg.backupAt; return t ? Math.floor((Date.now() - t) / 864e5) : null; }
+
+'use strict';
+/* ============ UI helpers: toast, modal, generic form ============ */
+let toastT = null;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = 'none', 2600); }
+
+let modalStack = [];
+function openSheet(html, onMount) {
+  const m = $('#modal'); m.innerHTML = '<div class="sheet">' + html + '</div>'; m.classList.add('on');
+  modalStack.push(1);
+  m.onclick = e => { if (e.target === m) closeSheet(); };
+  if (onMount) onMount(m.firstChild);
+}
+function closeSheet() { const m = $('#modal'); m.classList.remove('on'); m.innerHTML = ''; modalStack = []; }
+const sheetOpen = () => $('#modal').classList.contains('on');
+function confirmBox(msg, yes, okLabel) {
+  openSheet('<h2>Please confirm<button data-x>✕</button></h2><p>' + esc(msg) + '</p><div class="btns"><button class="btn red" data-ok>' + esc(okLabel || 'Yes, do it') + '</button><button class="btn sec" data-x>Cancel</button></div>', sh => {
+    sh.querySelectorAll('[data-x]').forEach(b => b.onclick = closeSheet);
+    sh.querySelector('[data-ok]').onclick = () => { closeSheet(); yes(); };
+  });
+}
+
+/* spec: {title, fields:[{k,label,type,opts,req,hint,reload,min}] | fn(values), data, onSave(values), onDelete, saveLabel, extraHtml}
+   types: text number date select textarea checkbox tel; opts: [[value,label],...] or [value,...] */
+function openForm(spec) {
+  const vals = Object.assign({}, spec.data || {});
+  function build() {
+    const fields = typeof spec.fields === 'function' ? spec.fields(vals) : spec.fields;
+    let h = '<h2>' + esc(spec.title) + '<button data-x>✕</button></h2>';
+    if (spec.intro) h += '<p class="note">' + spec.intro + '</p>';
+    fields.forEach(f => {
+      const v = vals[f.k] == null ? '' : vals[f.k];
+      if (f.type === 'checkbox') { h += '<label class="f ck"><input type="checkbox" data-k="' + f.k + '"' + (v ? ' checked' : '') + '>' + esc(f.label) + '</label>'; return; }
+      h += '<label class="f">' + esc(f.label) + (f.req ? ' *' : '');
+      if (f.type === 'select') {
+        h += '<select data-k="' + f.k + '"' + (f.reload ? ' data-reload="1"' : '') + '>';
+        if (!f.noBlank) h += '<option value="">' + esc(f.blank || 'Select…') + '</option>';
+        (f.opts || []).forEach(o => { const ov = Array.isArray(o) ? o[0] : o, ol = Array.isArray(o) ? o[1] : o; h += '<option value="' + esc(ov) + '"' + (String(v) === String(ov) ? ' selected' : '') + '>' + esc(ol) + '</option>'; });
+        h += '</select>';
+      } else if (f.type === 'textarea') h += '<textarea data-k="' + f.k + '">' + esc(v) + '</textarea>';
+      else h += '<input data-k="' + f.k + '" type="' + (f.type === 'number' ? 'text' : (f.type || 'text')) + '"' + (f.type === 'number' ? ' inputmode="decimal"' : '') + (f.type === 'tel' ? ' inputmode="tel"' : '') + ' value="' + esc(v) + '"' + (f.ph ? ' placeholder="' + esc(f.ph) + '"' : '') + (f.reload ? ' data-reload="1"' : '') + '>';
+      if (f.hint) h += '<div class="hint">' + esc(f.hint) + '</div>';
+      h += '</label>';
+    });
+    if (spec.extraHtml) h += spec.extraHtml(vals);
+    h += '<div class="btns"><button class="btn" data-save style="flex:1">' + esc(spec.saveLabel || 'Save') + '</button>' + (spec.onDelete ? '<button class="btn red" data-del>Delete</button>' : '') + '</div>';
+    return { h, fields };
+  }
+  function read(sh, fields) {
+    fields.forEach(f => {
+      const el = sh.querySelector('[data-k="' + f.k + '"]'); if (!el) return;
+      vals[f.k] = f.type === 'checkbox' ? el.checked : el.value;
+    });
+  }
+  function mount() {
+    const b = build();
+    openSheet(b.h, sh => {
+      sh.querySelectorAll('[data-x]').forEach(x => x.onclick = closeSheet);
+      sh.querySelectorAll('[data-reload]').forEach(el => el.onchange = () => { read(sh, b.fields); const y = $('#modal .sheet').scrollTop; mount(); $('#modal .sheet').scrollTop = y; });
+      if (spec.onMount) spec.onMount(sh, vals);
+      sh.querySelector('[data-save]').onclick = () => {
+        read(sh, b.fields);
+        for (const f of b.fields) {
+          if (f.req && f.type !== 'checkbox' && String(vals[f.k] == null ? '' : vals[f.k]).trim() === '') { toast('Please fill in: ' + f.label); return; }
+          if (f.type === 'number' && vals[f.k] !== '' && vals[f.k] != null && isNaN(parseFloat(String(vals[f.k]).replace(/,/g, '')))) { toast('Check the number: ' + f.label); return; }
+        }
+        const res = spec.onSave(vals);
+        if (res === false) return;
+        closeSheet(); render();
+      };
+      const d = sh.querySelector('[data-del]');
+      if (d) d.onclick = () => confirmBox(spec.deleteMsg || 'Delete this record?', () => { spec.onDelete(vals); render(); toast('Deleted'); });
+    });
+  }
+  mount();
+}
+
+'use strict';
+/* ============ Views: shared bits, Home, Today, Money ============ */
+const UI = { route: 'dash', tab: {}, filter: {}, period: 'month', rem: [], prof: new Date().getFullYear() };
+const tile = (k, v, s, cls) => '<div class="tile ' + (cls || '') + '"><div class="k">' + esc(k) + '</div><div class="v">' + v + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div>';
+const card = (title, body, sub) => '<div class="card">' + (title ? '<h3>' + title + (sub ? '<small>' + sub + '</small>' : '') + '</h3>' : '') + body + '</div>';
+const rowH = (ico, title, sub, right, attrs) => '<div class="row' + (attrs ? ' tap' : '') + '" ' + (attrs || '') + '>' + (ico ? '<div class="ico">' + ico + '</div>' : '') + '<div class="m"><div class="t">' + title + '</div>' + (sub ? '<div class="s">' + sub + '</div>' : '') + '</div>' + (right ? '<div class="r">' + right + '</div>' : '') + '</div>';
+const alertH = (cls, msg, btn, act) => '<div class="alert ' + cls + '"><div>' + msg + '</div>' + (btn ? '<button class="btn sm" data-a="' + act + '">' + btn + '</button>' : '') + '</div>';
+const empty = msg => '<div class="empty">' + msg + '</div>';
+const tabsH = (key, list) => { const cur = UI.tab[key] || list[0][0]; return '<div class="tabs">' + list.map(t => '<button data-a="tab" data-k="' + key + '" data-v="' + t[0] + '" class="' + (cur === t[0] ? 'on' : '') + '">' + t[1] + '</button>').join('') + '</div>'; };
+const curTab = (key, def) => UI.tab[key] || def;
+const fab = act => '<button class="fab" data-a="' + act + '" aria-label="Add">+</button>';
+const badge = (t, c) => '<span class="badge ' + (c || '') + '">' + esc(t) + '</span>';
+const byWho = r => r.by ? ' · ' + esc(r.by) : '';
+
+/* ---------------- Home (manager / partner) ---------------- */
+function vDash() {
+  const t = totals(), bal = t.contrib + t.income - t.spent, R = reminders(), T = today();
+  let h = '';
+  const age = backupAgeDays();
+  if (ME.role === 'manager' && (age === null || age >= 7)) h += alertH('w', '💾 ' + (age === null ? 'No backup made yet.' : 'Last backup was ' + age + ' days ago.') + ' Phone data lives only on this phone.', 'Back up', 'backup');
+  const od = R.filter(r => r.overdue).length;
+  if (od) h += alertH('e', '⏰ ' + od + ' overdue breeding / health task' + (od > 1 ? 's' : ''), 'View', 'go-breeding');
+  const low = lowStock(); if (low.length) h += alertH('w', '🌾 Low stock: ' + low.map(s => esc(s.name)).join(', '), 'Stock', 'go-stock');
+  const comp = live('inbox').filter(i => i.kind === 'Complaint' && i.status !== 'Resolved').length;
+  if (comp) h += alertH('e', '📣 ' + comp + ' open complaint' + (comp > 1 ? 's' : ''), 'View', 'go-inbox');
+  h += '<div class="tiles">' + tile('Cash balance', '<span class="' + (bal < 0 ? 'neg' : 'pos') + '">' + money(bal) + '</span>', 'capital + income − spending', 'g')
+    + tile('Capital paid in', money(t.contrib), live('partners').length + ' partners')
+    + tile('Spent so far', money(t.spent)) + tile('Income so far', money(t.income)) + '</div>';
+  const sows = activeAnimals().filter(isSow).length, boars = activeAnimals().filter(isBoar).length;
+  h += '<div class="tiles">' + tile('Breeding sows', sows, live('animals').filter(a => a.status === 'Active' && isSow(a) && sowInfo(a).state === 'Served').length + ' served') + tile('Boars', boars) + tile('Piglets alive', pigletsAlive(), live('litters').length + (live('litters').length === 1 ? ' litter' : ' litters')) + tile('Pens', live('pens').length) + '</div>';
+  const c = costPerWeaned();
+  if (c) h += card('Cost per weaned piglet', '<div class="tile g" style="margin:0"><div class="v">' + money(c.per) + '</div><div class="s">Running costs ' + money(c.opex) + ' ÷ ' + c.weaned + ' weaned</div></div>');
+  const open = live('orders').filter(o => o.status === 'Requested' || o.status === 'Confirmed');
+  if (open.length) h += card('Customer orders', rowH('🤝', open.length + ' open order' + (open.length > 1 ? 's' : ''), 'Piglets requested: ' + sum(open.filter(o => o.item === 'Piglets'), o => o.qty) + ' · Piglets alive now: ' + pigletsAlive(), '', 'data-a="go-sales"'));
+  const up = R.filter(r => r.days <= 14).slice(0, 6);
+  h += card('Coming up', up.length ? up.map(remRow).join('') : empty('Nothing due in the next 14 days'), up.length ? '<a class="lnk" data-a="go-breeding">see all</a>' : '');
+  return h;
+}
+function remRow(r) {
+  const who = r.animal ? r.animal.tag : (r.litter ? 'Litter ' + litterLabel(r.litter) : '');
+  return rowH(EV_ICON[r.type] || '📌', esc(r.text), esc(who) + ' · ' + fdate(r.date), badge(dueText(r), r.overdue ? 'red' : (r.days <= 3 ? 'amb' : '')));
+}
+
+/* ---------------- Today (worker) ---------------- */
+function vToday() {
+  const T = today(); let h = '<div class="note" style="margin-top:0">' + fdate(T) + ' · Hello, ' + esc(ME.name) + '</div>';
+  h += '<div class="quick">'
+    + '<button data-a="useStock"><span>🍽️</span>Feed / stock used</button>'
+    + '<button data-a="addEvent" data-type="Treatment"><span>🩺</span>Sick pig / treatment</button>'
+    + '<button data-a="addEvent" data-type="Farrowing"><span>🐽</span>Farrowing</button>'
+    + '<button data-a="addEvent" data-type="Death"><span>🕯️</span>Pig died</button>'
+    + '<button data-a="addVisitor"><span>🚪</span>Visitor arrived</button>'
+    + '<button data-a="addHygiene"><span>🧴</span>Disinfection done</button></div>';
+  const defs = live('taskDefs'), logs = live('taskLogs').filter(l => l.date === T);
+  h += card('Today’s checklist', defs.length ? defs.map(d => { const l = logs.find(x => x.taskId === d.id); return '<label class="check ' + (l ? 'done' : '') + '"><input type="checkbox" data-a="toggleTask" data-id="' + d.id + '"' + (l ? ' checked' : '') + '><div class="m"><div class="t">' + esc(d.name) + '</div>' + (l ? '<div class="s">Done by ' + esc(l.by) + '</div>' : '') + '</div></label>'; }).join('') : empty('No tasks set. The manager can add them in Settings.'), logs.length + '/' + defs.length);
+  const up = reminders().filter(r => r.days <= 3).slice(0, 5);
+  if (up.length) h += card('Needs attention', up.map(remRow).join(''));
+  return h;
+}
+
+/* ---------------- Money ---------------- */
+function vMoney() {
+  const tab = curTab('money', 'sum');
+  let h = tabsH('money', [['sum', 'Summary'], ['tx', 'Transactions'], ['par', 'Partners'], ['bud', 'Budget'], ['pro', 'Profit share']]);
+  if (tab === 'sum') h += moneySummary();
+  if (tab === 'tx') h += moneyTx();
+  if (tab === 'par') h += moneyPartners();
+  if (tab === 'bud') h += moneyBudget();
+  if (tab === 'pro') h += moneyProfit();
+  return h;
+}
+function moneySummary() {
+  const t = totals(), bal = t.contrib + t.income - t.spent;
+  let h = '<div class="tiles">' + tile('Cash balance', '<span class="' + (bal < 0 ? 'neg' : 'pos') + '">' + money(bal) + '</span>', '', 'g') + tile('Capital paid in', money(t.contrib)) + tile('Spent', money(t.spent)) + tile('Income', money(t.income)) + '</div>';
+  const sp = spentByCat(); const cats = Object.keys(sp).sort((a, b) => sp[b] - sp[a]);
+  h += card('Spending by category', cats.length ? '<table class="t">' + cats.map(c => '<tr><td>' + esc(c) + '</td><td>' + money(sp[c]) + '</td></tr>').join('') + '<tr class="tot"><td>Total</td><td>' + money(t.spent) + '</td></tr></table>' : empty('No spending recorded yet'));
+  const ps = live('partners');
+  h += card('Capital by partner', ps.length ? ps.map(p => rowH('👤', esc(p.name), '', money(partnerPaid(p.id)))).join('') : empty('No partners yet'));
+  return h + (can('tx') ? '' : '');
+}
+function moneyTx() {
+  const f = UI.filter.tx || 'all';
+  let h = '<div class="tabs">' + [['all', 'All'], ['out', 'Expenses'], ['in', 'Income']].map(x => '<button data-a="filter" data-k="tx" data-v="' + x[0] + '" class="' + (f === x[0] ? 'on' : '') + '">' + x[1] + '</button>').join('') + '</div>';
+  const list = live('tx').filter(t => f === 'all' || t.type === f).sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : (b.upd || 0) - (a.upd || 0));
+  h += list.length ? card('', list.slice(0, 200).map(t => rowH(t.type === 'in' ? '⬇️' : '⬆️', esc(t.desc || t.cat), esc(t.cat) + ' · ' + fdate(t.date) + (t.party ? ' · ' + esc(t.party) : '') + byWho(t), '<span class="' + (t.type === 'in' ? 'pos' : '') + '">' + (t.type === 'in' ? '+' : '−') + money(t.amount).replace('GH₵ ', '') + '</span>', can('money') ? 'data-a="editTx" data-id="' + t.id + '"' : '')).join('')) : card('', empty('No transactions yet. Tap + to add one.'));
+  return h + (can('money') ? fab('addTx') : '');
+}
+function moneyPartners() {
+  const ps = live('partners'); let h = '';
+  h += card('Partners', ps.map(p => rowH('👤', esc(p.name), esc(p.phone || ''), money(partnerPaid(p.id)), can('money') ? 'data-a="editPartner" data-id="' + p.id + '"' : '')).join('') || empty('No partners yet'));
+  const cs = live('contributions').sort(cmpDesc(c => c.date));
+  h += card('Contributions', cs.length ? cs.map(c => rowH('💵', esc(nm('partners', c.partnerId)), fdate(c.date) + (c.note ? ' · ' + esc(c.note) : '') + byWho(c), money(c.amount), can('money') ? 'data-a="editContrib" data-id="' + c.id + '"' : '')).join('') : empty('No contributions recorded'));
+  if (can('money')) h += '<div class="btns"><button class="btn" data-a="addContrib">+ Contribution</button><button class="btn sec" data-a="addPartner">+ Partner</button></div>';
+  return h;
+}
+function moneyBudget() {
+  const sp = spentByCat(); let tb = 0, ts = 0;
+  const rows = OUT_CATS.map(c => { const b = live('budget').find(x => x.cat === c); const bud = b ? Number(b.amount) : 0, s = sp[c] || 0; tb += bud; ts += s; const pct = bud ? Math.min(100, s / bud * 100) : 0; return '<div class="row tap" ' + (can('money') ? 'data-a="editBudget" data-cat="' + esc(c) + '"' : '') + '><div class="m"><div class="t">' + esc(c) + '</div><div class="s">Spent ' + money(s) + (bud ? ' of ' + money(bud) : ' · no budget set') + '</div>' + (bud ? '<div class="bar"><i class="' + (s > bud ? 'over' : '') + '" style="width:' + pct + '%"></i></div>' : '') + '</div></div>'; }).join('');
+  return card('Budget vs actual', rows + '<div class="note">Total budget ' + money(tb) + ' · spent ' + money(ts) + '. Tap a category to set its budget.</div>');
+}
+function moneyProfit() {
+  const cfg = S.meta.cfg, y = UI.prof, P = profitReport(y);
+  const years = [y - 1, y, y + 1].filter((v, i, a) => a.indexOf(v) === i);
+  const reserve = Number((cfg.reserve || {})[y]) || 0, net = P.gross - reserve;
+  let h = '<div class="tabs">' + [new Date().getFullYear() - 1, new Date().getFullYear()].map(v => '<button data-a="profYear" data-v="' + v + '" class="' + (y === v ? 'on' : '') + '">' + v + '</button>').join('') + '</div>';
+  h += card('Net profit ' + y, '<table class="t"><tr><td>Income</td><td>' + money(P.income) + '</td></tr><tr><td>Running costs' + (cfg.capAsExpense ? ' + capital spending' : '') + '</td><td>− ' + money(P.ded) + '</td></tr><tr><td>Taxes, debts and reserves ' + (can('money') ? '<a class="lnk" data-a="setReserve">edit</a>' : '') + '</td><td>− ' + money(reserve) + '</td></tr><tr class="tot"><td>Net profit to share</td><td class="' + (net < 0 ? 'neg' : '') + '">' + money(net) + '</td></tr></table>'
+    + '<div class="note">Capital spending (land, construction, equipment, livestock, legal, app) of ' + money(P.cap) + ' is ' + (cfg.capAsExpense ? '' : 'not ') + 'deducted. ' + (can('settings') ? 'Change this in Settings.' : '') + '</div>');
+  const parts = splitProfit(net, cfg.phase);
+  h += card(cfg.phase === 'early' ? 'Sharing: Years 1 to 2' : 'Sharing: after year 2', parts.length ? parts.map(p => rowH('', esc(p[0]), Math.round(p[1] * 100) + '%', money(p[2]))).join('') + (live('partners').length ? '<div class="note">Founders’ share per founder (equal split of ' + live('partners').length + '): <b>' + money(parts[parts.length - 1][2] / live('partners').length) + '</b></div>' : '') : empty('No profit to share yet'));
+  h += '<div class="note">Rules follow the JC Farms proposal: years 1–2 are 90% reinvested and 10% to founders. After that it is 50% new business, 20% missions, 20% reinvestment and 10% founders. Switch phase in Settings.</div>';
+  return h;
+}
+
+'use strict';
+/* ============ Views: Pigs, Stock, Sales ============ */
+
+/* ---------------- Pigs ---------------- */
+function vPigs() {
+  const tab = curTab('pigs', 'ani');
+  let h = tabsH('pigs', [['ani', 'Animals'], ['brd', 'Breeding'], ['lit', 'Litters'], ['hea', 'Health log'], ['pen', 'Pens']]);
+  if (tab === 'ani') h += pigsAnimals();
+  if (tab === 'brd') h += pigsBreeding();
+  if (tab === 'lit') h += pigsLitters();
+  if (tab === 'hea') h += pigsHealth();
+  if (tab === 'pen') h += pigsPens();
+  return h;
+}
+function animalState(a) {
+  if (a.status !== 'Active') return badge(a.status, 'red');
+  if (isSow(a)) { const i = sowInfo(a); return badge(i.state, i.state === 'Served' ? 'blu' : i.state === 'Nursing' ? 'grn' : ''); }
+  return '';
+}
+function pigsAnimals() {
+  const f = UI.filter.ani || 'Active';
+  let h = '<div class="tabs">' + ['Active', 'Sold', 'Dead'].map(x => '<button data-a="filter" data-k="ani" data-v="' + x + '" class="' + (f === x ? 'on' : '') + '">' + x + '</button>').join('') + '</div>';
+  const list = live('animals').filter(a => a.status === f).sort(cmpAsc(a => a.tag));
+  h += list.length ? card('', list.map(a => { const pen = a.penId ? ' · ' + esc(nm('pens', a.penId)) : ''; const sub = esc(a.sex) + (a.breed ? ' · ' + esc(a.breed) : '') + pen + (a.status === 'Active' && isSow(a) ? ' · ' + esc(sowInfo(a).text) : ''); return rowH(isSow(a) ? '🐖' : '🐗', esc(a.tag) + animalState(a), sub, '', 'data-a="viewAnimal" data-id="' + a.id + '"'); }).join('')) : card('', empty(f === 'Active' ? 'No animals yet. Tap + to register your breeding stock.' : 'None'));
+  return h + (can('animals') ? fab('addAnimal') : '');
+}
+function pigsBreeding() {
+  const R = reminders(); UI.rem = R;
+  let h = '';
+  const served = activeAnimals().filter(a => isSow(a) && sowInfo(a).state === 'Served');
+  h += '<div class="tiles">' + tile('Sows served', served.length) + tile('Next farrowing', served.length ? fshort(served.map(a => sowInfo(a).due).sort()[0]) : '—') + '</div>';
+  if (can('events')) h += '<div class="btns"><button class="btn" data-a="addEvent" data-type="Service">💞 Service</button><button class="btn sec" data-a="addEvent" data-type="Farrowing">🐽 Farrowing</button><button class="btn sec" data-a="addEvent" data-type="Weaning">🍼 Weaning</button></div>';
+  const groups = [['Overdue', r => r.overdue], ['Next 7 days', r => !r.overdue && r.days <= 7], ['Later', r => !r.overdue && r.days > 7]];
+  groups.forEach(g => {
+    const items = R.map((r, i) => [r, i]).filter(x => g[1](x[0]));
+    if (items.length) h += card(g[0], items.map(x => remItem(x[0], x[1])).join(''), items.length);
+  });
+  if (!R.length) h += card('', empty('No reminders. Record a Service and the calendar fills itself in.'));
+  h += '<div class="note">Timings (gestation ' + S.meta.cfg.gest + ' days, heat check day ' + S.meta.cfg.heat + ', pregnancy check day ' + S.meta.cfg.preg + ', weaning day ' + S.meta.cfg.wean + ') are editable in Settings. Confirm them with your vet.</div>';
+  return h;
+}
+function remItem(r, i) {
+  const who = r.animal ? r.animal.tag : (r.litter ? 'Litter ' + litterLabel(r.litter) : '');
+  const btn = can('events') ? (r.srcEvent ? '<button class="btn sm sec" data-a="remDone" data-i="' + i + '">Done</button>' : '<button class="btn sm" data-a="remLog" data-i="' + i + '">Log</button>') : '';
+  return '<div class="row"><div class="ico">' + (EV_ICON[r.type] || '📌') + '</div><div class="m"><div class="t">' + esc(r.text) + '</div><div class="s">' + esc(who) + ' · ' + fdate(r.date) + ' ' + badge(dueText(r), r.overdue ? 'red' : (r.days <= 3 ? 'amb' : '')) + '</div></div>' + btn + '</div>';
+}
+function pigsLitters() {
+  const ls = live('litters').sort(cmpDesc(l => l.farrowDate));
+  let h = ls.length ? card('', ls.map(l => { const age = daysBetween(l.farrowDate, today()); const st = l.weanDate ? badge('Weaned ' + fshort(l.weanDate), 'grn') : badge('Suckling · day ' + age, 'blu'); return rowH('🐽', esc(nm('animals', l.sowId, 'tag')) + ' · ' + fdate(l.farrowDate) + st, 'Born alive ' + l.born + (l.stillborn ? ', stillborn ' + l.stillborn : '') + (l.penId ? ' · ' + esc(nm('pens', l.penId)) : ''), l.alive + ' alive', can('events') ? 'data-a="editLitter" data-id="' + l.id + '"' : ''); }).join('')) : card('', empty('No litters yet. A farrowing event creates one automatically.'));
+  const w = sum(ls, l => l.weaned || 0), born = sum(ls, l => l.born);
+  if (ls.length) h += '<div class="tiles">' + tile('Born alive', born) + tile('Weaned', w) + tile('Alive now', pigletsAlive()) + tile('Avg litter', (born / ls.length).toFixed(1)) + '</div>';
+  return h;
+}
+function pigsHealth() {
+  const ev = live('events').filter(e => HEALTH_TYPES.indexOf(e.type) >= 0 || e.type === 'Death' || e.type === 'Piglet death').sort(cmpDesc(e => e.date + (e.upd || 0)));
+  let h = can('events') ? '<div class="btns"><button class="btn" data-a="addEvent" data-type="Vaccination">+ Health record</button></div>' : '';
+  h += ev.length ? card('', ev.slice(0, 100).map(eventRow).join('')) : card('', empty('No health records yet'));
+  return h;
+}
+function eventRow(e) {
+  const who = e.animalId ? nm('animals', e.animalId, 'tag') : (e.litterId ? 'Litter ' + (byId('litters', e.litterId) ? litterLabel(byId('litters', e.litterId)) : '') : 'Herd');
+  let d = [];
+  if (e.result) d.push(e.result); if (e.boarId) d.push('boar ' + nm('animals', e.boarId, 'tag')); if (e.type === 'Farrowing') d.push(e.born + ' alive' + (e.stillborn ? ', ' + e.stillborn + ' stillborn' : '')); if (e.type === 'Weaning') d.push(e.weaned + ' weaned'); if (e.type === 'Piglet death') d.push(e.count + ' died'); if (e.kg) d.push(e.kg + ' kg'); if (e.cause) d.push(e.cause); if (e.note) d.push(e.note); if (e.next) d.push('next ' + fshort(e.next));
+  return rowH(EV_ICON[e.type] || '📝', esc(e.type) + ' · ' + esc(who), fdate(e.date) + (d.length ? ' · ' + esc(d.join(' · ')) : '') + byWho(e), '', can('animals') ? 'data-a="editEvent" data-id="' + e.id + '"' : '');
+}
+function pigsPens() {
+  const ps = live('pens');
+  let h = ps.length ? card('', ps.map(p => { const occ = activeAnimals().filter(a => a.penId === p.id), lit = live('litters').filter(l => l.penId === p.id && l.alive > 0); return rowH('🏠', esc(p.name) + (p.capacity ? badge('cap ' + p.capacity) : ''), occ.map(a => esc(a.tag)).join(', ') + (lit.length ? (occ.length ? ' · ' : '') + sum(lit, l => l.alive) + ' piglets' : '') || 'Empty', occ.length + sum(lit, l => l.alive), can('animals') ? 'data-a="editPen" data-id="' + p.id + '"' : ''); }).join('')) : card('', empty('No pens yet'));
+  return h + (can('animals') ? '<div class="btns"><button class="btn" data-a="addPen">+ Pen / room</button></div>' : '');
+}
+function showAnimal(id) {
+  const a = byId('animals', id); if (!a) return;
+  const ev = animalEvents(id).reverse();
+  let h = '<h2>' + esc(a.tag) + '<button data-x>✕</button></h2>';
+  h += '<div class="note" style="margin-top:-4px">' + esc(a.sex) + (a.breed ? ' · ' + esc(a.breed) : '') + (a.dob ? ' · born ' + fdate(a.dob) : '') + (a.source ? ' · from ' + esc(a.source) : '') + (a.penId ? ' · ' + esc(nm('pens', a.penId)) : '') + '</div>';
+  if (a.status === 'Active' && isSow(a)) h += '<div class="alert i">' + esc(sowInfo(a).text) + '</div>';
+  if (a.notes) h += '<p>' + esc(a.notes) + '</p>';
+  h += '<div class="btns">' + (can('events') ? '<button class="btn" data-a="addEvent" data-animal="' + id + '">+ Event</button>' : '') + (can('animals') ? '<button class="btn sec" data-a="editAnimal" data-id="' + id + '">Edit</button>' : '') + '</div>';
+  h += '<h3 style="margin:14px 0 4px">History</h3>' + (ev.length ? ev.map(eventRow).join('') : empty('No events yet'));
+  openSheet(h, sh => sh.querySelectorAll('[data-x]').forEach(b => b.onclick = closeSheet));
+}
+
+/* ---------------- Stock ---------------- */
+function vStock() {
+  const tab = curTab('stock', 'items');
+  let h = tabsH('stock', [['items', 'Stock'], ['log', 'Usage & purchases']]);
+  if (tab === 'items') {
+    const items = live('stock').sort(cmpAsc(s => s.cat + s.name));
+    h += items.length ? card('', items.map(s => { const q = stockQty(s.id), low = s.reorder > 0 && q <= s.reorder; return rowH(s.cat === 'feed' ? '🌾' : s.cat === 'drug' ? '💊' : '📦', esc(s.name) + (low ? badge('LOW', 'red') : ''), esc(s.cat === 'feed' ? 'Feed' : s.cat === 'drug' ? 'Vet & drugs' : 'Other') + (s.reorder ? ' · reorder at ' + s.reorder + ' ' + esc(s.unit) : ''), '<span class="' + (low ? 'neg' : '') + '">' + (Math.round(q * 100) / 100) + ' ' + esc(s.unit) + '</span>', 'data-a="stockMenu" data-id="' + s.id + '"'); }).join('')) : card('', empty('No stock items yet. Add feed and drugs you keep on the farm.'));
+    h += '<div class="btns"><button class="btn" data-a="useStock">− Record usage</button>' + (can('stock') ? '<button class="btn sec" data-a="buyStock">+ Record purchase</button><button class="btn sec" data-a="addStockItem">+ New item</button>' : '') + '</div>';
+  } else {
+    const mv = live('stockMoves').sort(cmpDesc(m => m.date + (m.upd || 0))).slice(0, 80);
+    h += mv.length ? card('', mv.map(m => rowH(m.qty < 0 ? '⬇️' : '⬆️', esc(nm('stock', m.itemId)), fdate(m.date) + ' · ' + esc(m.kind) + (m.note ? ' · ' + esc(m.note) : '') + byWho(m), (m.qty > 0 ? '+' : '') + Math.round(m.qty * 100) / 100 + ' ' + esc(nm('stock', m.itemId, 'unit')), can('stock') ? 'data-a="delMove" data-id="' + m.id + '"' : '')).join('')) : card('', empty('Nothing logged yet'));
+  }
+  return h;
+}
+
+/* ---------------- Sales ---------------- */
+function vSales() {
+  const tab = curTab('sales', 'ord');
+  let h = tabsH('sales', [['ord', 'Orders'], ['cus', 'Customers'], ['inb', 'Enquiries & complaints']]);
+  if (tab === 'ord') h += salesOrders();
+  if (tab === 'cus') h += salesCustomers();
+  if (tab === 'inb') h += salesInbox();
+  return h;
+}
+function salesOrders() {
+  const os = live('orders').sort(cmpDesc(o => o.date + (o.upd || 0)));
+  const open = os.filter(o => o.status === 'Requested' || o.status === 'Confirmed');
+  let h = '<div class="tiles">' + tile('Piglets requested', sum(open.filter(o => o.item === 'Piglets'), o => o.qty), open.length + ' open orders') + tile('Piglets alive now', pigletsAlive(), activeAnimals().filter(a => isSow(a) && sowInfo(a).state === 'Served').length + ' sows due to farrow') + '</div>';
+  h += os.length ? card('', os.map(o => { const tot = orderTotal(o), paid = orderPaid(o); const c = o.status === 'Delivered' ? 'grn' : o.status === 'Cancelled' ? '' : o.status === 'Confirmed' ? 'blu' : 'amb'; return rowH('🤝', esc(nm('customers', o.customerId)) + badge(o.status, c), esc(o.qty + ' × ' + o.item) + (o.needBy ? ' · needed ' + fshort(o.needBy) : '') + ' · paid ' + money(paid).replace('GH₵ ', ''), money(tot), 'data-a="viewOrder" data-id="' + o.id + '"'); }).join('')) : card('', empty('No orders yet. Add customers first, then record their requests.'));
+  return h + (can('sales') ? fab('addOrder') : '');
+}
+function salesCustomers() {
+  const cs = live('customers').sort(cmpAsc(c => c.name.toLowerCase()));
+  let h = cs.length ? card('', cs.map(c => '<div class="row"><div class="ico">👤</div><div class="m tapm" ' + (can('sales') ? 'data-a="editCustomer" data-id="' + c.id + '"' : '') + '><div class="t">' + esc(c.name) + '</div><div class="s">' + esc([c.type, c.place, c.phone].filter(Boolean).join(' · ')) + '</div></div>' + (c.phone ? '<a class="btn sm sec" href="' + telLink(c.phone) + '">Call</a> <a class="btn sm" href="' + waLink(c.phone) + '">WhatsApp</a>' : '') + '</div>').join('')) : card('', empty('No customers yet'));
+  return h + (can('sales') ? fab('addCustomer') : '');
+}
+function salesInbox() {
+  const f = UI.filter.inb || 'all';
+  let h = '<div class="tabs">' + [['all', 'All'], ['Enquiry', 'Enquiries'], ['Complaint', 'Complaints'], ['open', 'Open only']].map(x => '<button data-a="filter" data-k="inb" data-v="' + x[0] + '" class="' + (f === x[0] ? 'on' : '') + '">' + x[1] + '</button>').join('') + '</div>';
+  const list = live('inbox').filter(i => f === 'all' || (f === 'open' ? i.status !== 'Resolved' : i.kind === f)).sort(cmpDesc(i => i.date + (i.upd || 0)));
+  h += list.length ? card('', list.map(i => rowH(i.kind === 'Complaint' ? '📣' : '📞', esc(i.from || 'Unknown') + badge(i.kind, i.kind === 'Complaint' ? 'red' : 'blu') + badge(i.status || 'Open', i.status === 'Resolved' ? 'grn' : 'amb'), esc(i.text) + ' · ' + fdate(i.date) + (i.channel ? ' · ' + esc(i.channel) : ''), '', can('inbox') ? 'data-a="editInbox" data-id="' + i.id + '"' : '')).join('')) : card('', empty('Nothing logged. Record every call and WhatsApp enquiry here.'));
+  return h + (can('inbox') ? fab('addInbox') : '');
+}
+function showOrder(id) {
+  const o = byId('orders', id); if (!o) return;
+  const pays = live('tx').filter(t => t.orderId === id).sort(cmpDesc(t => t.date)), tot = orderTotal(o), paid = orderPaid(o);
+  let h = '<h2>Order · ' + esc(nm('customers', o.customerId)) + '<button data-x>✕</button></h2>';
+  h += '<div class="tiles">' + tile('Total', money(tot)) + tile('Balance due', '<span class="' + (tot - paid > 0 ? 'neg' : 'pos') + '">' + money(tot - paid) + '</span>', 'paid ' + money(paid)) + '</div>';
+  h += '<div class="note">' + esc(o.qty + ' × ' + o.item + ' @ ' + money(o.unitPrice)) + ' · ' + esc(o.status) + (o.needBy ? ' · needed by ' + fdate(o.needBy) : '') + (o.notes ? '<br>' + esc(o.notes) : '') + '</div>';
+  h += (pays.length ? pays.map(p => rowH('💵', 'Payment', fdate(p.date) + (p.desc ? ' · ' + esc(p.desc) : ''), money(p.amount))).join('') : '<div class="empty">No payments yet</div>');
+  if (can('sales')) h += '<div class="btns"><button class="btn" data-a="addPayment" data-id="' + id + '">+ Payment</button><button class="btn sec" data-a="editOrder" data-id="' + id + '">Edit order</button></div>';
+  const c = byId('customers', o.customerId); if (c && c.phone) h += '<div class="btns"><a class="btn sm sec" href="' + telLink(c.phone) + '">Call</a><a class="btn sm" href="' + waLink(c.phone) + '">WhatsApp</a></div>';
+  openSheet(h, sh => sh.querySelectorAll('[data-x]').forEach(b => b.onclick = closeSheet));
+}
+
+'use strict';
+/* ============ Views: More, Photos, Biosecurity, Reports, Settings, Login ============ */
+const BUILTIN = [
+  { id: 'b1', src: 'plans/floorplan.jpg', caption: 'Draft floor plan: 10 rooms, 20 m × 7.5 m (Nov 2026)', cat: 'Plan', date: '2026-11-19', builtin: 1 },
+  { id: 'b2', src: 'plans/pighouse3d.jpg', caption: 'Reference 3D view of a pig house', cat: 'Plan', date: '2026-11-19', builtin: 1 }
+];
+function vMore() {
+  const items = [];
+  if (ME.role === 'manager') items.push(['sales', '🤝', 'Sales, customers & enquiries']);
+  if (ME.role !== 'worker') items.push(['reports', '📊', 'Reports & sharing']);
+  items.push(['photos', '📷', 'Photos & plans'], ['bio', '🧴', 'Biosecurity logs']);
+  if (ME.role === 'manager') items.push(['settings', '⚙️', 'Settings, users & backup']);
+  let h = '<div class="card">' + items.map(i => rowH(i[1], i[2], '', '›', 'data-a="go" data-r="' + i[0] + '"')).join('') + '</div>';
+  h += '<div class="card">' + rowH('👤', esc(ME.name), ROLES[ME.role], '', '') + '<div class="btns"><button class="btn sec blk" data-a="logout">Lock / switch user</button></div></div>';
+  h += '<div class="note" style="text-align:center">JC Farms app v1.0 · works offline · data stays on this phone</div>';
+  return h;
+}
+
+/* ---------------- photos ---------------- */
+function vPhotos() {
+  const ph = live('photos').sort(cmpDesc(p => p.date + (p.upd || 0))), all = BUILTIN.concat(ph);
+  let h = '';
+  if (can('photos')) h += '<div class="btns"><button class="btn" data-a="takePhoto">📷 Take photo</button><button class="btn sec" data-a="pickPhoto">🖼️ From gallery</button></div>'
+    + '<input type="file" id="pf-cam" accept="image/*" capture="environment" hidden><input type="file" id="pf-gal" accept="image/*" hidden>';
+  h += '<div class="grid">' + all.map(p => '<div class="ph" data-a="viewPhoto" data-id="' + p.id + '"><img ' + (p.builtin ? 'src="' + p.src + '"' : 'data-pid="' + p.id + '"') + ' alt=""><b>' + esc(p.cat + ' · ' + fshort(p.date)) + '</b></div>').join('') + '</div>';
+  h += '<div class="note">Photos are saved on this phone only. They are not included in WhatsApp backups.</div>';
+  return h;
+}
+
+/* ---------------- biosecurity ---------------- */
+function vBio() {
+  const tab = curTab('bio', 'vis');
+  let h = tabsH('bio', [['vis', 'Visitors'], ['hyg', 'Cleaning & disinfection']]);
+  h += '<div class="alert i">🛡️ African Swine Fever has no routine vaccine. Keep visitors out of pens and record everyone who comes in.</div>';
+  if (tab === 'vis') {
+    const v = live('visitors').sort(cmpDesc(x => x.date + (x.time || '') + (x.upd || 0))).slice(0, 100);
+    h += v.length ? card('', v.map(x => rowH('🚪', esc(x.name) + (x.disinfected ? badge('disinfected', 'grn') : badge('not disinfected', 'red')), esc(x.purpose) + (x.vehicle ? ' · ' + esc(x.vehicle) : '') + ' · ' + fdate(x.date) + ' ' + esc(x.time || '') + byWho(x), '', can('visitors') ? 'data-a="editVisitor" data-id="' + x.id + '"' : '')).join('')) : card('', empty('No visitors recorded'));
+    return h + (can('visitors') ? fab('addVisitor') : '');
+  }
+  const l = live('hygiene').sort(cmpDesc(x => x.date + (x.time || '') + (x.upd || 0))).slice(0, 100);
+  h += l.length ? card('', l.map(x => rowH('🧴', esc(x.what), fdate(x.date) + ' ' + esc(x.time || '') + (x.note ? ' · ' + esc(x.note) : '') + byWho(x), '', can('hygiene') ? 'data-a="editHygiene" data-id="' + x.id + '"' : '')).join('')) : card('', empty('Nothing logged yet'));
+  return h + (can('hygiene') ? fab('addHygiene') : '');
+}
+
+/* ---------------- reports ---------------- */
+function periodRange() {
+  const n = new Date(), y = n.getFullYear(), m = n.getMonth(), p = UI.period;
+  if (p === 'month') return [fmtISO(new Date(y, m, 1)), fmtISO(new Date(y, m + 1, 0)), n.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })];
+  if (p === 'last') return [fmtISO(new Date(y, m - 1, 1)), fmtISO(new Date(y, m, 0)), new Date(y, m - 1, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })];
+  if (p === 'year') return [y + '-01-01', y + '-12-31', String(y)];
+  return [null, null, 'All time'];
+}
+function buildReport() {
+  const [from, to, label] = periodRange(), t = totals(from, to), all = totals(), sp = spentByCat(from, to);
+  const L = [];
+  L.push('JC FARMS REPORT · ' + label, 'Prepared ' + fdate(today()) + ' by ' + ME.name, '');
+  L.push('MONEY (' + label + ')', 'Capital paid in: ' + money(t.contrib), 'Income: ' + money(t.income), 'Spent: ' + money(t.spent), 'Cash balance (all time): ' + money(all.contrib + all.income - all.spent), '');
+  const cats = Object.keys(sp).sort((a, b) => sp[b] - sp[a]);
+  if (cats.length) { L.push('SPENDING BY CATEGORY'); cats.forEach(c => L.push('- ' + c + ': ' + money(sp[c]))); L.push(''); }
+  const ps = live('partners'); if (ps.length) { L.push('CAPITAL BY PARTNER (all time)'); ps.forEach(p => L.push('- ' + p.name + ': ' + money(partnerPaid(p.id)))); L.push(''); }
+  L.push('HERD', 'Breeding sows: ' + activeAnimals().filter(isSow).length + ' · Boars: ' + activeAnimals().filter(isBoar).length + ' · Piglets alive: ' + pigletsAlive());
+  const c = costPerWeaned(); if (c) L.push('Cost per weaned piglet: ' + money(c.per));
+  const R = reminders().filter(r => r.days <= 14);
+  if (R.length) { L.push('', 'DUE IN NEXT 14 DAYS'); R.slice(0, 12).forEach(r => L.push('- ' + fshort(r.date) + ' ' + r.text + (r.animal ? ' (' + r.animal.tag + ')' : '') + (r.overdue ? ' [OVERDUE]' : ''))); }
+  const open = live('orders').filter(o => o.status === 'Requested' || o.status === 'Confirmed');
+  L.push('', 'ORDERS', 'Open orders: ' + open.length + ' · Piglets requested: ' + sum(open.filter(o => o.item === 'Piglets'), o => o.qty));
+  return L.join('\n');
+}
+function vReports() {
+  let h = '<div class="tabs">' + [['month', 'This month'], ['last', 'Last month'], ['year', 'This year'], ['all', 'All time']].map(x => '<button data-a="period" data-v="' + x[0] + '" class="' + (UI.period === x[0] ? 'on' : '') + '">' + x[1] + '</button>').join('') + '</div>';
+  h += '<div class="card"><pre class="rep">' + esc(buildReport()) + '</pre></div>';
+  h += '<div class="btns"><button class="btn" data-a="shareReport">Share report</button><button class="btn sec" data-a="shareCsv">Share transactions (CSV)</button></div>';
+  return h;
+}
+function txCsv() {
+  const [from, to] = periodRange();
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const rows = [['Date', 'Type', 'Category', 'Description', 'Party', 'Amount (GHS)', 'Recorded by']];
+  totals(from, to).tx.sort(cmpAsc(t => t.date)).forEach(t => rows.push([t.date, t.type === 'in' ? 'Income' : 'Expense', t.cat, t.desc, t.party, Number(t.amount).toFixed(2), t.by]));
+  return '\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n');
+}
+
+/* ---------------- settings ---------------- */
+function vSettings() {
+  const c = S.meta.cfg;
+  let h = card('Farm', rowH('🏡', esc(S.meta.farm), 'Tap to rename', '', 'data-a="editFarm"'));
+  h += card('Breeding timings', rowH('⏱️', 'Gestation ' + c.gest + ' d · heat check day ' + c.heat + ' · pregnancy check day ' + c.preg, 'Move to farrowing pen ' + c.moveBefore + ' d before · iron on day ' + c.iron + ' · weaning day ' + c.wean + ' · rebreed ' + c.rebreed + ' d after weaning', '✎', 'data-a="editTimings"') + '<div class="note">Defaults are common practice. Ask your vet to confirm them for your breed and system.</div>');
+  h += card('Profit sharing', rowH('🧮', c.phase === 'early' ? 'Years 1 to 2: 90% reinvest / 10% founders' : 'After year 2: 50 / 20 / 20 / 10', 'Capital spending is ' + (c.capAsExpense ? '' : 'not ') + 'deducted from profit', '✎', 'data-a="editProfitCfg"'));
+  const us = live('users'); h += card('Users', us.map(u => rowH(u.role === 'manager' ? '🧑‍💼' : u.role === 'partner' ? '🤝' : '👷', esc(u.name), ROLES[u.role], '', 'data-a="editUser" data-id="' + u.id + '"')).join('') + '<div class="btns"><button class="btn sec" data-a="addUser">+ Add user</button></div><div class="note">Manager: everything. Partner: view everything, log enquiries. Worker: daily tasks, feed use, health events, visitors and photos only. PINs keep honest people out; they are not bank-grade security.</div>');
+  const td = live('taskDefs'); h += card('Daily checklist (workers)', td.map(t => rowH('✅', esc(t.name), '', '', 'data-a="editTask" data-id="' + t.id + '"')).join('') + '<div class="btns"><button class="btn sec" data-a="addTask">+ Add task</button></div>');
+  const age = backupAgeDays();
+  h += card('Backup & sync', '<div class="note" style="margin-top:0">' + (age === null ? 'No backup made yet.' : 'Last backup ' + (age === 0 ? 'today' : age + ' day(s) ago') + '.') + '</div><div class="btns"><button class="btn" data-a="backup">Share backup</button><button class="btn sec" data-a="restore">Merge backup…</button></div>' + (window.AndroidBridge ? '' : '<div class="btns"><button class="btn sec sm" data-a="copyBackup">Copy backup text</button><button class="btn sec sm" data-a="pasteBackup">Paste backup text…</button></div>') + '<input type="file" id="bk-file" accept=".json,application/json,text/plain,*/*" hidden><div class="note"><b>To sync phones:</b> tap Share backup and send the file in the WhatsApp group. On the other phone, tap Merge backup and choose that file. The newest edit of each record wins. Do this regularly, and only merge files from your own group. Photos stay on the phone that took them.</div>');
+  h += card('Danger zone', '<div class="btns"><button class="btn red" data-a="resetAll">Erase everything on this phone</button></div>');
+  return h;
+}
+
+/* ---------------- login / setup ---------------- */
+function renderLogin() {
+  $('#app').style.display = 'none'; const el = $('#login'); el.style.display = 'block';
+  const us = live('users');
+  if (!us.length) {
+    el.innerHTML = '<div class="login"><div class="logo">🐖</div><h1>Welcome to JC Farms</h1><p>Set up the farm manager account. You can add partners and workers afterwards.</p>'
+      + '<label class="f">Manager name<input id="su-name" placeholder="e.g. Emmanuel Owusu Tabiri"></label>'
+      + '<label class="f">Choose a 4-digit PIN<input id="su-pin" type="password" inputmode="numeric" maxlength="4"></label>'
+      + '<label class="f">Repeat PIN<input id="su-pin2" type="password" inputmode="numeric" maxlength="4"></label>'
+      + '<button class="btn blk" id="su-go">Create account</button><div class="note" style="text-align:center">or</div>'
+      + '<button class="btn sec blk" id="su-restore">Restore from a backup file</button><input type="file" id="bk-file" accept=".json,application/json,text/plain,*/*" hidden>' + installTip() + '</div>';
+    $('#su-go').onclick = () => {
+      const n = $('#su-name').value.trim(), p = $('#su-pin').value, p2 = $('#su-pin2').value;
+      if (!n) return toast('Enter a name'); if (!/^\d{4}$/.test(p)) return toast('PIN must be 4 digits'); if (p !== p2) return toast('PINs do not match');
+      const u = makeUser(n, 'manager', p); put('users', u); seedDefaults(); touchMeta(); ME = u; localStorage.setItem(LS_LAST, u.id); flushSave(); UI.route = 'dash'; render();
+    };
+    $('#su-restore').onclick = () => $('#bk-file').click();
+    $('#bk-file').onchange = e => importFile(e.target.files[0], true);
+    return;
+  }
+  const last = localStorage.getItem(LS_LAST);
+  el.innerHTML = '<div class="login"><div class="logo">🐖</div><h1>' + esc(S.meta.farm) + '</h1><p>Sign in to continue</p>'
+    + '<label class="f">Who are you?<select id="li-user">' + us.map(u => '<option value="' + u.id + '"' + (u.id === last ? ' selected' : '') + '>' + esc(u.name) + ' (' + ROLES[u.role] + ')</option>').join('') + '</select></label>'
+    + '<label class="f">PIN<input id="li-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label><button class="btn blk" id="li-go">Sign in</button>' + installTip() + '</div>';
+  const go = () => {
+    const u = byId('users', $('#li-user').value), pin = $('#li-pin').value;
+    if (u && checkPin(u, pin)) { ME = u; localStorage.setItem(LS_LAST, u.id); UI.route = ME.role === 'worker' ? 'today' : 'dash'; render(); }
+    else { toast('Wrong PIN'); $('#li-pin').value = ''; }
+  };
+  $('#li-go').onclick = go; $('#li-pin').onkeydown = e => { if (e.key === 'Enter') go(); };
+}
+function seedDefaults() {
+  if (!live('partners').length) ['Obed Oppong', 'Kwakye Asiamah Clement', 'Emmanuel Owusu Tabiri'].forEach(n => put('partners', { name: n }));
+  if (!live('pens').length) ['Room 1', 'Room 2', 'Room 3'].forEach(n => put('pens', { name: n, capacity: '' }));
+  if (!live('taskDefs').length) DEFAULT_TASKS.forEach((n, i) => put('taskDefs', { name: n, ord: i }));
+  if (!live('stock').length) [['Gestating sow feed', 'feed', 'kg'], ['Lactating sow feed', 'feed', 'kg'], ['Piglet starter feed', 'feed', 'kg'], ['Grower feed', 'feed', 'kg'], ['Disinfectant', 'other', 'litres']].forEach(x => put('stock', { name: x[0], cat: x[1], unit: x[2], reorder: 0 }));
+}
+
+function installTip() {
+  const web = /^https?:/.test(location.protocol), standalone = window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  if (!web || standalone) return '';
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  return '<div class="alert i" style="margin-top:6px">📲 ' + (ios ? 'To install on iPhone: open this page in <b>Safari</b>, tap the Share button, then <b>Add to Home Screen</b>.' : 'To install: open the browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>.') + '</div>';
+}
+
+'use strict';
+/* ============ Forms (all data entry) ============ */
+const opts = (col, f, filter) => live(col).filter(filter || (() => true)).map(r => [r.id, typeof f === 'function' ? f(r) : r[f || 'name']]);
+const penOpts = () => opts('pens', 'name');
+
+function fTx(id, pre) {
+  const t = id ? byId('tx', id) : null;
+  openForm({
+    title: t ? 'Edit transaction' : 'Add transaction', data: t ? Object.assign({}, t) : Object.assign({ type: 'out', date: today() }, pre || {}),
+    fields: v => [
+      { k: 'type', label: 'Type', type: 'select', opts: [['out', 'Expense (money out)'], ['in', 'Income (money in)']], noBlank: true, reload: true },
+      { k: 'date', label: 'Date', type: 'date', req: true },
+      { k: 'cat', label: 'Category', type: 'select', opts: v.type === 'in' ? IN_CATS : OUT_CATS, req: true },
+      { k: 'amount', label: 'Amount (GH₵)', type: 'number', req: true },
+      { k: 'desc', label: 'What for', ph: 'e.g. 15 PVC pipes' },
+      { k: 'party', label: v.type === 'in' ? 'Received from' : 'Paid to' }],
+    onSave: v => { if (num(v.amount) <= 0) { toast('Amount must be more than zero'); return false; } if (v.cat && (v.type === 'in' ? IN_CATS : OUT_CATS).indexOf(v.cat) < 0) { toast('Pick a category'); return false; } put('tx', Object.assign(t || {}, v, { amount: num(v.amount) })); toast('Saved'); },
+    onDelete: t ? () => del('tx', t.id) : null
+  });
+}
+function fContrib(id) {
+  const c = id ? byId('contributions', id) : null;
+  openForm({
+    title: c ? 'Edit contribution' : 'Record contribution', data: c ? Object.assign({}, c) : { date: today() },
+    fields: [{ k: 'partnerId', label: 'Partner', type: 'select', opts: opts('partners'), req: true }, { k: 'amount', label: 'Amount (GH₵)', type: 'number', req: true }, { k: 'date', label: 'Date received', type: 'date', req: true }, { k: 'note', label: 'Note / mobile money reference' }],
+    onSave: v => { if (num(v.amount) <= 0) { toast('Amount must be more than zero'); return false; } put('contributions', Object.assign(c || {}, v, { amount: num(v.amount) })); toast('Saved'); },
+    onDelete: c ? () => del('contributions', c.id) : null
+  });
+}
+function fPartner(id) {
+  const p = id ? byId('partners', id) : null;
+  openForm({ title: p ? 'Edit partner' : 'Add partner', data: p ? Object.assign({}, p) : {}, fields: [{ k: 'name', label: 'Full name', req: true }, { k: 'phone', label: 'Phone', type: 'tel' }], onSave: v => { put('partners', Object.assign(p || {}, v)); }, onDelete: p ? () => { if (partnerPaid(p.id) > 0) { toast('This partner has contributions; delete those first'); return; } del('partners', p.id); } : null });
+}
+function fBudget(cat) {
+  const b = live('budget').find(x => x.cat === cat);
+  openForm({ title: 'Budget: ' + cat, data: { amount: b ? b.amount : '' }, fields: [{ k: 'amount', label: 'Budget (GH₵)', type: 'number', hint: 'Leave blank or 0 to remove' }], onSave: v => { if (b) { b.amount = num(v.amount); if (!b.amount) b.del = 1; put('budget', b); } else if (num(v.amount) > 0) put('budget', { cat, amount: num(v.amount) }); } });
+}
+function fReserve() {
+  const y = UI.prof, r = S.meta.cfg.reserve || {};
+  openForm({ title: 'Taxes, debts and reserves for ' + y, data: { amount: r[y] || '' }, fields: [{ k: 'amount', label: 'Amount to set aside (GH₵)', type: 'number' }], onSave: v => { S.meta.cfg.reserve = Object.assign({}, r, { [y]: num(v.amount) }); touchMeta(); } });
+}
+
+/* ----- animals ----- */
+function fAnimal(id) {
+  const a = id ? byId('animals', id) : null;
+  openForm({
+    title: a ? 'Edit animal' : 'Register animal', data: a ? Object.assign({}, a) : { sex: 'Female', status: 'Active' },
+    fields: [{ k: 'tag', label: 'Tag / name', req: true, ph: 'e.g. Sow 1 or ear tag no.' }, { k: 'sex', label: 'Sex', type: 'select', opts: ['Female', 'Male'], noBlank: true },
+      { k: 'breed', label: 'Breed', type: 'select', opts: ['Large White', 'Landrace', 'Duroc', 'Cross', 'Other'], blank: 'Unknown' }, { k: 'dob', label: 'Date of birth (if known)', type: 'date' },
+      { k: 'source', label: 'Bought from / born on farm' }, { k: 'penId', label: 'Pen', type: 'select', opts: penOpts(), blank: 'Not assigned' },
+      { k: 'status', label: 'Status', type: 'select', opts: ['Active', 'Sold', 'Dead'], noBlank: true }, { k: 'notes', label: 'Notes', type: 'textarea' }],
+    onSave: v => {
+      if (live('animals').some(x => x.tag.toLowerCase() === v.tag.trim().toLowerCase() && (!a || x.id !== a.id))) { toast('Another animal already uses that tag'); return false; }
+      put('animals', Object.assign(a || {}, v, { tag: v.tag.trim() })); toast('Saved');
+    },
+    onDelete: a ? () => del('animals', a.id) : null, deleteMsg: 'Delete this animal and hide it from lists? Its history stays in the health log.'
+  });
+}
+function fPen(id) {
+  const p = id ? byId('pens', id) : null;
+  openForm({ title: p ? 'Edit pen' : 'Add pen / room', data: p ? Object.assign({}, p) : {}, fields: [{ k: 'name', label: 'Name', req: true, ph: 'Room 4' }, { k: 'capacity', label: 'Capacity (pigs)', type: 'number' }, { k: 'notes', label: 'Notes' }], onSave: v => { put('pens', Object.assign(p || {}, v)); }, onDelete: p ? () => del('pens', p.id) : null });
+}
+function fLitter(id) {
+  const l = byId('litters', id); if (!l) return;
+  openForm({ title: 'Edit litter', data: Object.assign({}, l), fields: [{ k: 'born', label: 'Born alive', type: 'number', req: true }, { k: 'stillborn', label: 'Stillborn', type: 'number' }, { k: 'alive', label: 'Alive now', type: 'number', req: true }, { k: 'penId', label: 'Pen', type: 'select', opts: penOpts(), blank: 'Not assigned' }, { k: 'notes', label: 'Notes', type: 'textarea' }], onSave: v => { put('litters', Object.assign(l, v, { born: num(v.born), stillborn: num(v.stillborn), alive: num(v.alive) })); } });
+}
+
+/* ----- events ----- */
+function fEvent(pre, editId) {
+  const ed = editId ? byId('events', editId) : null;
+  const sows = opts('animals', 'tag', a => a.status === 'Active' && isSow(a)), boars = opts('animals', 'tag', a => a.status === 'Active' && isBoar(a));
+  const anyA = opts('animals', a => a.tag + ' (' + a.sex + ')', a => a.status === 'Active'), lits = opts('litters', litterLabel);
+  const unweaned = opts('litters', litterLabel, l => !l.weanDate), alive = opts('litters', litterLabel, l => l.alive > 0);
+  openForm({
+    title: ed ? 'Edit record' : 'Record event', data: ed ? Object.assign({}, ed) : Object.assign({ type: 'Note', date: today() }, pre || {}),
+    fields: v => {
+      const t = v.type, f = [];
+      if (!ed) f.push({ k: 'type', label: 'What happened', type: 'select', opts: EVENT_TYPES, noBlank: true, reload: true });
+      f.push({ k: 'date', label: 'Date', type: 'date', req: true });
+      if (['Service', 'Heat check', 'Pregnancy check', 'Farrowing'].indexOf(t) >= 0) f.push({ k: 'animalId', label: 'Sow', type: 'select', opts: sows, req: true });
+      if (t === 'Service') f.push({ k: 'boarId', label: 'Boar used', type: 'select', opts: boars, blank: 'Not recorded' });
+      if (t === 'Heat check') f.push({ k: 'result', label: 'Result', type: 'select', opts: ['Returned to heat', 'No heat seen'], req: true });
+      if (t === 'Pregnancy check') f.push({ k: 'result', label: 'Result', type: 'select', opts: ['Positive', 'Negative'], req: true });
+      if (t === 'Farrowing') { f.push({ k: 'born', label: 'Born alive', type: 'number', req: true }, { k: 'stillborn', label: 'Stillborn', type: 'number' }, { k: 'penId', label: 'Farrowing pen', type: 'select', opts: penOpts(), blank: 'Not recorded' }); }
+      if (t === 'Weaning') f.push({ k: 'litterId', label: 'Litter', type: 'select', opts: unweaned, req: true, hint: unweaned.length ? '' : 'No suckling litter on record' }, { k: 'weaned', label: 'Number weaned', type: 'number', req: true });
+      if (t === 'Iron injection') f.push({ k: 'litterId', label: 'Litter', type: 'select', opts: lits, req: true });
+      if (['Vaccination', 'Deworming', 'Treatment', 'Vet visit', 'Weight', 'Note'].indexOf(t) >= 0) f.push({ k: 'animalId', label: 'Animal (leave blank for whole herd)', type: 'select', opts: anyA, blank: 'Whole herd / not specific' }, { k: 'litterId', label: 'Or a litter', type: 'select', opts: lits, blank: 'None' });
+      if (t === 'Weight') f.push({ k: 'kg', label: 'Weight (kg)', type: 'number', req: true });
+      if (t === 'Piglet death') f.push({ k: 'litterId', label: 'Litter', type: 'select', opts: alive, req: true }, { k: 'count', label: 'How many died', type: 'number', req: true }, { k: 'cause', label: 'Suspected cause' });
+      if (t === 'Death') f.push({ k: 'animalId', label: 'Animal', type: 'select', opts: anyA, req: true }, { k: 'cause', label: 'Suspected cause' });
+      if (t === 'Sold') f.push({ k: 'animalId', label: 'Animal sold', type: 'select', opts: anyA, req: true });
+      if (['Vaccination', 'Deworming', 'Treatment', 'Vet visit', 'Note'].indexOf(t) >= 0) f.push({ k: 'next', label: 'Next due / follow-up date', type: 'date', hint: 'Creates a reminder' });
+      f.push({ k: 'note', label: t === 'Treatment' ? 'Drug, dose and reason' : t === 'Sold' ? 'Buyer and price' : 'Note', type: 'textarea', req: t === 'Note' });
+      return f;
+    },
+    intro: ed ? 'Editing a record does not change litter counts or animal status.' : '',
+    onSave: v => {
+      const rec = ed || {}; const t = v.type;
+      Object.assign(rec, v);
+      if (t === 'Farrowing') {
+        const l = put('litters', { sowId: v.animalId, farrowDate: v.date, born: num(v.born), stillborn: num(v.stillborn), alive: num(v.born), penId: v.penId || (byId('animals', v.animalId) || {}).penId || '' });
+        rec.litterId = l.id; rec.born = num(v.born); rec.stillborn = num(v.stillborn);
+      }
+      if (t === 'Weaning' && !ed) {
+        const l = byId('litters', v.litterId); if (!l) { toast('Pick a litter'); return false; }
+        rec.animalId = l.sowId; rec.weaned = num(v.weaned);
+        if (rec.weaned > l.alive) { toast('Only ' + l.alive + ' piglets are alive in that litter'); return false; }
+        l.weaned = rec.weaned; l.weanDate = v.date; l.alive = rec.weaned; put('litters', l);
+      }
+      if (t === 'Piglet death' && !ed) {
+        const l = byId('litters', v.litterId); if (!l) { toast('Pick a litter'); return false; }
+        const n = num(v.count); if (n <= 0 || n > l.alive) { toast('That litter has ' + l.alive + ' piglets alive'); return false; }
+        l.alive -= n; put('litters', l); rec.count = n;
+      }
+      if (t === 'Death' && !ed) { const a = byId('animals', v.animalId); if (a) { a.status = 'Dead'; a.endDate = v.date; put('animals', a); } }
+      if (t === 'Sold' && !ed) { const a = byId('animals', v.animalId); if (a) { a.status = 'Sold'; a.endDate = v.date; put('animals', a); } }
+      put('events', rec); toast('Recorded');
+    },
+    onDelete: ed ? () => del('events', ed.id) : null, deleteMsg: 'Delete this record? Litter counts and animal status are not reversed.'
+  });
+}
+
+/* ----- stock ----- */
+function fStockItem(id) {
+  const s = id ? byId('stock', id) : null;
+  openForm({ title: s ? 'Edit item' : 'New stock item', data: s ? Object.assign({}, s) : { cat: 'feed', unit: 'kg' }, fields: [{ k: 'name', label: 'Name', req: true }, { k: 'cat', label: 'Kind', type: 'select', opts: [['feed', 'Feed'], ['drug', 'Vet & drugs'], ['other', 'Other']], noBlank: true }, { k: 'unit', label: 'Unit', ph: 'kg, bags, litres, doses', req: true }, { k: 'reorder', label: 'Warn me when stock falls to', type: 'number', hint: 'Optional' }], onSave: v => { put('stock', Object.assign(s || {}, v, { reorder: num(v.reorder) })); }, onDelete: s ? () => del('stock', s.id) : null });
+}
+function fStockMove(kind, itemId) {
+  const items = opts('stock', s => s.name + ' (' + Math.round(stockQty(s.id) * 100) / 100 + ' ' + s.unit + ')');
+  if (!items.length) { toast('Add a stock item first'); return; }
+  openForm({
+    title: kind === 'use' ? 'Record usage' : kind === 'buy' ? 'Record purchase' : 'Adjust stock count', data: { itemId: itemId || '', date: today(), recExp: true },
+    fields: v => { const f = [{ k: 'itemId', label: 'Item', type: 'select', opts: items, req: true }, { k: 'qty', label: kind === 'adjust' ? 'Change (+ or −)' : 'Quantity', type: 'number', req: true }, { k: 'date', label: 'Date', type: 'date', req: true }];
+      if (kind === 'buy') f.push({ k: 'cost', label: 'Total cost (GH₵)', type: 'number' }, { k: 'supplier', label: 'Supplier' }, { k: 'recExp', label: 'Also record as an expense', type: 'checkbox' });
+      if (kind === 'use') f.push({ k: 'note', label: 'Used for (pen / group)', ph: 'e.g. Room 1 sows' });
+      if (kind === 'adjust') f.push({ k: 'note', label: 'Reason', ph: 'e.g. physical count' });
+      return f; },
+    onSave: v => {
+      const it = byId('stock', v.itemId); let q = num(v.qty); if (!q) { toast('Enter a quantity'); return false; }
+      if (kind === 'use') { q = -Math.abs(q); if (stockQty(it.id) + q < -0.0001) toast('Note: that is more than the recorded stock. Check the counts.'); }
+      if (kind === 'buy') q = Math.abs(q);
+      const m = put('stockMoves', { itemId: it.id, date: v.date, qty: q, kind: kind === 'use' ? 'Used' : kind === 'buy' ? 'Purchased' : 'Adjusted', note: v.note || v.supplier || '' });
+      if (kind === 'buy' && num(v.cost) > 0 && v.recExp) put('tx', { type: 'out', date: v.date, cat: it.cat === 'feed' ? 'Feed' : it.cat === 'drug' ? 'Vet & drugs' : 'Other', amount: num(v.cost), desc: 'Stock: ' + it.name + ' ' + Math.abs(q) + ' ' + it.unit, party: v.supplier || '', moveId: m.id });
+      toast('Recorded');
+    }
+  });
+}
+
+/* ----- sales ----- */
+const CUST_TYPES = ['Farmer', 'Restaurant / chop bar', 'Butcher / pork seller', 'Household', 'Processor', 'Other'];
+function fCustomer(id) {
+  const c = id ? byId('customers', id) : null;
+  openForm({ title: c ? 'Edit customer' : 'Add customer', data: c ? Object.assign({}, c) : {}, fields: [{ k: 'name', label: 'Name', req: true }, { k: 'phone', label: 'Phone / WhatsApp', type: 'tel' }, { k: 'place', label: 'Town / location' }, { k: 'type', label: 'Type', type: 'select', opts: CUST_TYPES, blank: 'Not specified' }, { k: 'notes', label: 'Notes', type: 'textarea' }], onSave: v => { put('customers', Object.assign(c || {}, v)); }, onDelete: c ? () => del('customers', c.id) : null });
+}
+const ORDER_ITEMS = ['Piglets', 'Weaners', 'Mature pigs', 'Breeding stock', 'Other'];
+function fOrder(id) {
+  const o = id ? byId('orders', id) : null;
+  if (!o && !live('customers').length) { toast('Add a customer first'); UI.tab.sales = 'cus'; render(); return; }
+  openForm({
+    title: o ? 'Edit order' : 'New order / request', data: o ? Object.assign({}, o) : { date: today(), status: 'Requested', item: 'Piglets' },
+    fields: [{ k: 'customerId', label: 'Customer', type: 'select', opts: opts('customers'), req: true }, { k: 'item', label: 'What', type: 'select', opts: ORDER_ITEMS, noBlank: true }, { k: 'qty', label: 'Quantity', type: 'number', req: true }, { k: 'unitPrice', label: 'Price each (GH₵)', type: 'number', req: true }, { k: 'needBy', label: 'Needed by', type: 'date' }, { k: 'status', label: 'Status', type: 'select', opts: ['Requested', 'Confirmed', 'Delivered', 'Cancelled'], noBlank: true }, { k: 'notes', label: 'Notes', type: 'textarea' }],
+    onSave: v => { put('orders', Object.assign(o || {}, v, { qty: num(v.qty), unitPrice: num(v.unitPrice), date: (o && o.date) || v.date || today() })); toast('Saved'); },
+    onDelete: o ? () => del('orders', o.id) : null
+  });
+}
+function fPayment(orderId) {
+  const o = byId('orders', orderId); if (!o) return; const due = Math.max(0, orderTotal(o) - orderPaid(o));
+  openForm({ title: 'Payment received', data: { date: today(), amount: due || '' }, fields: [{ k: 'amount', label: 'Amount (GH₵)', type: 'number', req: true, hint: 'Balance due: ' + money(due) }, { k: 'date', label: 'Date', type: 'date', req: true }, { k: 'desc', label: 'Method / reference', ph: 'MoMo, cash…' }], onSave: v => { if (num(v.amount) <= 0) { toast('Enter an amount'); return false; } const cat = o.item === 'Piglets' || o.item === 'Weaners' ? 'Piglet sales' : o.item === 'Breeding stock' ? 'Breeding stock' : 'Pig sales'; put('tx', { type: 'in', date: v.date, cat, amount: num(v.amount), desc: o.qty + ' × ' + o.item + (v.desc ? ' (' + v.desc + ')' : ''), party: nm('customers', o.customerId), orderId: o.id }); toast('Payment recorded as income'); } });
+}
+function fInbox(id) {
+  const i = id ? byId('inbox', id) : null;
+  openForm({ title: i ? 'Edit entry' : 'Log enquiry / complaint', data: i ? Object.assign({}, i) : { kind: 'Enquiry', date: today(), status: 'Open' }, fields: [{ k: 'kind', label: 'Type', type: 'select', opts: ['Enquiry', 'Complaint'], noBlank: true }, { k: 'date', label: 'Date', type: 'date', req: true }, { k: 'from', label: 'From', req: true }, { k: 'phone', label: 'Phone', type: 'tel' }, { k: 'channel', label: 'How they reached us', type: 'select', opts: ['Phone call', 'WhatsApp', 'Facebook', 'TikTok', 'Walk-in', 'Other'], blank: 'Not recorded' }, { k: 'text', label: 'What they said / asked', type: 'textarea', req: true }, { k: 'status', label: 'Status', type: 'select', opts: ['Open', 'Resolved'], noBlank: true }, { k: 'resolution', label: 'Action taken', type: 'textarea' }], onSave: v => { put('inbox', Object.assign(i || {}, v)); }, onDelete: i && can('settings') ? () => del('inbox', i.id) : null });
+}
+
+/* ----- biosecurity ----- */
+const nowHM = () => { const d = new Date(); return z2(d.getHours()) + ':' + z2(d.getMinutes()); };
+function fVisitor(id) {
+  const x = id ? byId('visitors', id) : null;
+  openForm({ title: x ? 'Edit visitor' : 'Visitor arrived', data: x ? Object.assign({}, x) : { date: today(), time: nowHM(), purpose: 'Delivery' }, fields: [{ k: 'name', label: 'Name / company', req: true }, { k: 'purpose', label: 'Purpose', type: 'select', opts: ['Delivery', 'Vet / technician', 'Buyer', 'Inspector', 'Worker', 'Other'], noBlank: true }, { k: 'vehicle', label: 'Vehicle / plate' }, { k: 'disinfected', label: 'Footwear / vehicle disinfected', type: 'checkbox' }, { k: 'note', label: 'Note' }], onSave: v => { put('visitors', Object.assign(x || {}, v)); toast('Visitor logged'); }, onDelete: x && can('settings') ? () => del('visitors', x.id) : null });
+}
+function fHygiene(id) {
+  const x = id ? byId('hygiene', id) : null;
+  openForm({ title: x ? 'Edit entry' : 'Cleaning / disinfection done', data: x ? Object.assign({}, x) : { date: today(), time: nowHM(), what: 'Foot dip changed' }, fields: [{ k: 'what', label: 'What was done', type: 'select', opts: ['Foot dip changed', 'Pens disinfected', 'Veranda and drains cleaned', 'Vehicle disinfected', 'New animal quarantined', 'Waste removed', 'Other'], noBlank: true }, { k: 'date', label: 'Date', type: 'date', req: true }, { k: 'note', label: 'Note' }], onSave: v => { put('hygiene', Object.assign(x || {}, v)); toast('Logged'); }, onDelete: x && can('settings') ? () => del('hygiene', x.id) : null });
+}
+
+/* ----- settings ----- */
+function fFarm() { openForm({ title: 'Farm name', data: { name: S.meta.farm }, fields: [{ k: 'name', label: 'Name', req: true }], onSave: v => { S.meta.farm = v.name.trim(); touchMeta(); } }); }
+function fTimings() {
+  const c = S.meta.cfg;
+  openForm({ title: 'Breeding timings (days)', data: Object.assign({}, c), intro: 'These drive the reminders. Confirm them with your vet.', fields: [{ k: 'gest', label: 'Gestation length', type: 'number' }, { k: 'heat', label: 'Heat-return check after service', type: 'number' }, { k: 'preg', label: 'Pregnancy check after service', type: 'number' }, { k: 'moveBefore', label: 'Move to farrowing pen (days before due)', type: 'number' }, { k: 'iron', label: 'Piglet iron injection (day of age)', type: 'number' }, { k: 'wean', label: 'Weaning (day of age)', type: 'number' }, { k: 'rebreed', label: 'Rebreed check (days after weaning)', type: 'number' }], onSave: v => { ['gest', 'heat', 'preg', 'moveBefore', 'iron', 'wean', 'rebreed'].forEach(k => { const n = Math.round(num(v[k])); if (n > 0) c[k] = n; }); touchMeta(); } });
+}
+function fProfitCfg() {
+  const c = S.meta.cfg;
+  openForm({ title: 'Profit sharing', data: { phase: c.phase, capAsExpense: c.capAsExpense }, fields: [{ k: 'phase', label: 'Current phase', type: 'select', opts: [['early', 'Years 1 to 2 (90% reinvest, 10% founders)'], ['later', 'After year 2 (50 / 20 / 20 / 10)']], noBlank: true }, { k: 'capAsExpense', label: 'Deduct capital spending (construction, equipment…) from profit', type: 'checkbox' }], onSave: v => { c.phase = v.phase; c.capAsExpense = !!v.capAsExpense; touchMeta(); } });
+}
+function fUser(id) {
+  const u = id ? byId('users', id) : null;
+  openForm({
+    title: u ? 'Edit user' : 'Add user', data: u ? { name: u.name, role: u.role, pin: '' } : { role: 'worker' },
+    fields: [{ k: 'name', label: 'Name', req: true }, { k: 'role', label: 'Role', type: 'select', opts: [['manager', 'Manager'], ['partner', 'Partner (view only)'], ['worker', 'Worker']], noBlank: true }, { k: 'pin', label: u ? 'New PIN (leave blank to keep)' : '4-digit PIN', type: 'password', req: !u, ph: '••••' }],
+    onSave: v => {
+      if (v.pin && !/^\d{4}$/.test(v.pin)) { toast('PIN must be 4 digits'); return false; }
+      if (u && u.role === 'manager' && v.role !== 'manager' && live('users').filter(x => x.role === 'manager').length < 2) { toast('Keep at least one manager'); return false; }
+      if (u) { u.name = v.name.trim(); u.role = v.role; if (v.pin) u.pin = hashPin(v.pin, u.id); put('users', u); if (ME && ME.id === u.id) ME = u; }
+      else put('users', makeUser(v.name.trim(), v.role, v.pin));
+      toast('Saved');
+    },
+    onDelete: u && (!ME || u.id !== ME.id) ? () => { if (u.role === 'manager' && live('users').filter(x => x.role === 'manager').length < 2) { toast('Keep at least one manager'); return; } del('users', u.id); } : null
+  });
+}
+function fTask(id) {
+  const t = id ? byId('taskDefs', id) : null;
+  openForm({ title: t ? 'Edit task' : 'Add daily task', data: t ? Object.assign({}, t) : {}, fields: [{ k: 'name', label: 'Task', req: true }], onSave: v => { put('taskDefs', Object.assign(t || {}, v)); }, onDelete: t ? () => del('taskDefs', t.id) : null });
+}
+function fPhotoMeta(blobFile) {
+  openForm({ title: 'Save photo', data: { date: today(), cat: 'Construction' }, fields: [{ k: 'cat', label: 'Category', type: 'select', opts: ['Construction', 'Plan', 'Animals', 'Documents', 'Other'], noBlank: true }, { k: 'date', label: 'Date', type: 'date', req: true }, { k: 'caption', label: 'Caption' }], saveLabel: 'Save photo', onSave: v => { compressImage(blobFile).then(b => { const rec = put('photos', { cat: v.cat, date: v.date, caption: v.caption }); return photoPut(rec.id, b).then(() => { toast('Photo saved'); render(); }); }).catch(() => toast('Could not save that photo')); } });
+}
+
+'use strict';
+/* ============ Router, actions, photos, backup, boot ============ */
+const TITLES = { dash: 'Home', today: 'Today', money: 'Money', pigs: 'Pigs', stock: 'Stock & feed', sales: 'Sales', more: 'More', photos: 'Photos & plans', bio: 'Biosecurity', reports: 'Reports', settings: 'Settings' };
+const VIEWS = { dash: vDash, today: vToday, money: vMoney, pigs: vPigs, stock: vStock, sales: vSales, more: vMore, photos: vPhotos, bio: vBio, reports: vReports, settings: vSettings };
+const ACCESS = { dash: ['manager', 'partner'], today: ['worker'], money: ['manager', 'partner'], pigs: ['manager', 'partner', 'worker'], stock: ['manager', 'worker'], sales: ['manager', 'partner'], more: ['manager', 'partner', 'worker'], photos: ['manager', 'partner', 'worker'], bio: ['manager', 'partner', 'worker'], reports: ['manager', 'partner'], settings: ['manager'] };
+const NAVS = {
+  manager: [['dash', '🏠', 'Home'], ['money', '💰', 'Money'], ['pigs', '🐖', 'Pigs'], ['stock', '🌾', 'Stock'], ['sales', '🤝', 'Sales'], ['more', '☰', 'More']],
+  partner: [['dash', '🏠', 'Home'], ['money', '💰', 'Money'], ['pigs', '🐖', 'Pigs'], ['sales', '🤝', 'Sales'], ['more', '☰', 'More']],
+  worker: [['today', '✅', 'Today'], ['pigs', '🐖', 'Pigs'], ['stock', '🌾', 'Stock'], ['more', '☰', 'More']]
+};
+const SUBPAGES = ['photos', 'bio', 'reports', 'settings'];
+const homeRoute = () => ME && ME.role === 'worker' ? 'today' : 'dash';
+
+function go(r) { UI.route = r; render(); }
+function render() {
+  if (!ME) { renderLogin(); return; }
+  if (!byId('users', ME.id)) { ME = null; renderLogin(); return; }
+  $('#login').style.display = 'none'; $('#app').style.display = 'flex';
+  let r = UI.route; if (!(ACCESS[r] || []).includes(ME.role)) { r = UI.route = homeRoute(); }
+  const main = $('#main'), st = main.scrollTop, same = UI.lastRoute === r;
+  $('#back').style.display = SUBPAGES.includes(r) ? 'block' : 'none';
+  $('#title').textContent = r === 'dash' ? S.meta.farm : TITLES[r];
+  $('#who').textContent = ME.name.split(' ')[0] + ' · ' + ROLES[ME.role];
+  main.innerHTML = VIEWS[r]();
+  $('#nav').innerHTML = NAVS[ME.role].map(n => '<button data-a="go" data-r="' + n[0] + '" class="' + ((n[0] === r || (n[0] === 'more' && SUBPAGES.includes(r))) ? 'on' : '') + '"><span>' + n[1] + '</span>' + n[2] + '</button>').join('');
+  main.scrollTop = same ? st : 0; UI.lastRoute = r;
+  afterRender();
+}
+function afterRender() {
+  document.querySelectorAll('img[data-pid]').forEach(img => {
+    photoGet(img.dataset.pid).then(b => { if (b) img.src = URL.createObjectURL(b); else img.parentNode.insertAdjacentHTML('afterbegin', '<div style="padding:30% 0;text-align:center;font-size:12px;color:#667366">on another phone</div>'); }).catch(() => { });
+  });
+  const cam = $('#pf-cam'), gal = $('#pf-gal');
+  [cam, gal].forEach(el => { if (el) el.onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) fPhotoMeta(f); }; });
+  const bk = $('#bk-file'); if (bk && ME) bk.onchange = e => { const f = e.target.files[0]; e.target.value = ''; importFile(f, false); };
+}
+
+/* ---------------- photos (IndexedDB) ---------------- */
+let _db = null;
+function idb() { return _db || (_db = new Promise((res, rej) => { const r = indexedDB.open('jcfarms-photos', 1); r.onupgradeneeded = () => r.result.createObjectStore('p'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); })); }
+const photoPut = (id, blob) => idb().then(db => new Promise((res, rej) => { const t = db.transaction('p', 'readwrite'); t.objectStore('p').put(blob, id); t.oncomplete = res; t.onerror = () => rej(t.error); }));
+const photoGet = id => idb().then(db => new Promise((res, rej) => { const q = db.transaction('p').objectStore('p').get(id); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }));
+const photoDel = id => idb().then(db => new Promise((res) => { const t = db.transaction('p', 'readwrite'); t.objectStore('p').delete(id); t.oncomplete = res; t.onerror = res; }));
+function compressImage(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { const max = 1280, r = Math.min(1, max / Math.max(img.width, img.height)), w = Math.round(img.width * r), h = Math.round(img.height * r); const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h); c.toBlob(b => { URL.revokeObjectURL(url); b ? res(b) : rej(new Error('encode')); }, 'image/jpeg', 0.72); };
+    img.onerror = () => rej(new Error('load')); img.src = url;
+  });
+}
+function viewPhoto(id) {
+  const b = BUILTIN.find(x => x.id === id), p = b || byId('photos', id); if (!p) return;
+  let h = '<h2>' + esc(p.cat) + '<button data-x>✕</button></h2><div style="text-align:center;background:#eef2ec;border-radius:12px;overflow:hidden"><img style="max-width:100%;max-height:60vh" ' + (b ? 'src="' + b.src + '"' : 'id="pv-img"') + '></div><p><b>' + esc(p.caption || '') + '</b><br><span class="note">' + fdate(p.date) + (p.by ? ' · ' + esc(p.by) : '') + '</span></p>';
+  if (!b && (can('settings') || p.by === ME.name)) h += '<div class="btns"><button class="btn red" data-a="delPhoto" data-id="' + id + '">Delete photo</button></div>';
+  openSheet(h, sh => { sh.querySelectorAll('[data-x]').forEach(x => x.onclick = closeSheet); if (!b) photoGet(id).then(bl => { const el = $('#pv-img'); if (el && bl) el.src = URL.createObjectURL(bl); }); });
+}
+
+/* ---------------- backup / import ---------------- */
+function doBackup() {
+  S.meta.cfg.backupAt = Date.now(); flushSave();
+  shareFile('JCFarms-backup-' + today() + '.json', 'application/json', backupJSON());
+  render();
+}
+function importFile(f, first) {
+  if (!f) return; const r = new FileReader();
+  r.onload = () => {
+    try {
+      const data = parseBackup(r.result);
+      if (first) S.meta.upd = 0;
+      const res = mergeState(data); flushSave();
+      toast('Merged: ' + res.added + ' new, ' + res.updated + ' updated'); render();
+    } catch (e) { toast(e.message || 'Could not read that file'); }
+  };
+  r.onerror = () => toast('Could not read that file'); r.readAsText(f);
+}
+function stockMenu(id) {
+  const s = byId('stock', id); if (!s) return;
+  openSheet('<h2>' + esc(s.name) + '<button data-x>✕</button></h2><div class="tiles">' + tile('In stock', Math.round(stockQty(id) * 100) / 100 + ' ' + esc(s.unit)) + '</div><div class="btns"><button class="btn" data-a="useStock" data-item="' + id + '">− Used</button>'
+    + (can('stock') ? '<button class="btn sec" data-a="buyStock" data-item="' + id + '">+ Bought</button><button class="btn sec" data-a="adjStock" data-item="' + id + '">± Adjust</button><button class="btn sec" data-a="editStockItem" data-id="' + id + '">Edit</button>' : '') + '</div>', sh => sh.querySelectorAll('[data-x]').forEach(x => x.onclick = closeSheet));
+}
+
+/* ---------------- actions ---------------- */
+const ACT = {
+  tab: d => { UI.tab[d.k] = d.v; render(); }, filter: d => { UI.filter[d.k] = d.v; render(); }, go: d => go(d.r), period: d => { UI.period = d.v; render(); },
+  'go-breeding': () => { UI.tab.pigs = 'brd'; go('pigs'); }, 'go-stock': () => go('stock'), 'go-sales': () => go(can('sales') || ME.role === 'partner' ? 'sales' : 'dash'), 'go-inbox': () => { UI.tab.sales = 'inb'; go('sales'); },
+  backup: () => doBackup(), copyBackup: () => { S.meta.cfg.backupAt = Date.now(); flushSave(); copyText(backupJSON()); },
+  pasteBackup: () => openForm({ title: 'Paste backup text', intro: 'Paste the backup text copied from another phone.', fields: [{ k: 'text', label: 'Backup text', type: 'textarea', req: true }], saveLabel: 'Merge', onSave: v => { try { const r = mergeState(parseBackup(v.text.trim())); toast('Merged: ' + r.added + ' new, ' + r.updated + ' updated'); } catch (e) { toast(e.message); return false; } } }), restore: () => $('#bk-file').click(), logout: () => { flushSave(); ME = null; render(); },
+  addTx: () => fTx(), editTx: d => fTx(d.id), addContrib: () => fContrib(), editContrib: d => fContrib(d.id), addPartner: () => fPartner(), editPartner: d => fPartner(d.id), editBudget: d => fBudget(d.cat), setReserve: () => fReserve(), profYear: d => { UI.prof = +d.v; render(); },
+  addAnimal: () => fAnimal(), editAnimal: d => fAnimal(d.id), viewAnimal: d => showAnimal(d.id),
+  addEvent: d => fEvent({ type: d.type || 'Note', animalId: d.animal || '' }), editEvent: d => fEvent(null, d.id),
+  remLog: d => { const r = UI.rem[+d.i]; if (r) fEvent({ type: r.type, animalId: r.animal ? r.animal.id : '', litterId: r.litter ? r.litter.id : '', note: r.note || '' }); },
+  remDone: d => { const r = UI.rem[+d.i]; if (r && r.srcEvent) { r.srcEvent.nextDone = true; put('events', r.srcEvent); render(); toast('Marked done'); } },
+  editLitter: d => fLitter(d.id), addPen: () => fPen(), editPen: d => fPen(d.id),
+  useStock: d => fStockMove('use', d.item), buyStock: d => fStockMove('buy', d.item), adjStock: d => fStockMove('adjust', d.item), addStockItem: () => fStockItem(), editStockItem: d => fStockItem(d.id), stockMenu: d => stockMenu(d.id),
+  delMove: d => confirmBox('Delete this stock entry? Any expense recorded with it stays in Money.', () => { del('stockMoves', d.id); render(); }),
+  addCustomer: () => fCustomer(), editCustomer: d => fCustomer(d.id), addOrder: () => fOrder(), editOrder: d => fOrder(d.id), viewOrder: d => showOrder(d.id), addPayment: d => fPayment(d.id), addInbox: () => fInbox(), editInbox: d => fInbox(d.id),
+  addVisitor: () => fVisitor(), editVisitor: d => fVisitor(d.id), addHygiene: () => fHygiene(), editHygiene: d => fHygiene(d.id),
+  toggleTask: (d, el) => { const T = today(), id = 'tl-' + T + '-' + d.id; const l = S.taskLogs.find(x => x.id === id); if (el.checked) { if (l) { l.del = 0; l.by = ME.name; l.upd = Date.now(); save(); } else put('taskLogs', { id, date: T, taskId: d.id, by: ME.name }); } else if (l) del('taskLogs', id); render(); },
+  takePhoto: () => $('#pf-cam').click(), pickPhoto: () => $('#pf-gal').click(), viewPhoto: d => viewPhoto(d.id),
+  delPhoto: d => confirmBox('Delete this photo?', () => { del('photos', d.id); photoDel(d.id); closeSheet(); render(); }),
+  shareReport: () => shareText(buildReport()), shareCsv: () => shareFile('JCFarms-transactions-' + today() + '.csv', 'text/csv', txCsv()),
+  editFarm: () => fFarm(), editTimings: () => fTimings(), editProfitCfg: () => fProfitCfg(), addUser: () => fUser(), editUser: d => fUser(d.id), addTask: () => fTask(), editTask: d => fTask(d.id),
+  resetAll: () => confirmBox('Erase ALL JC Farms data on this phone? Share a backup first if you may need it.', () => confirmBox('This cannot be undone. Erase everything now?', () => { try { localStorage.removeItem(LS_KEY); localStorage.removeItem(LS_LAST); indexedDB.deleteDatabase('jcfarms-photos'); } catch (e) { } _db = null; loadState(); ME = null; closeSheet(); render(); }, 'Erase everything'), 'Continue')
+};
+document.addEventListener('click', e => {
+  if (e.target.closest('a[href]')) return;
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  const fn = ACT[el.dataset.a]; if (fn) { try { fn(el.dataset, el); } catch (err) { console.error(err); toast('Something went wrong: ' + err.message); } }
+});
+window.onAndroidBack = () => {
+  if (sheetOpen()) { closeSheet(); return true; }
+  if (!ME) return false;
+  if (SUBPAGES.includes(UI.route)) { go('more'); return true; }
+  if (UI.route !== homeRoute()) { go(homeRoute()); return true; }
+  return false;
+};
+window.addEventListener('error', e => { try { toast('Error: ' + e.message); } catch (x) { } });
+
+/* ---------------- boot ---------------- */
+loadState(); render();
+if (/^https?:/.test(location.protocol)) {
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
+  try { if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { }); } catch (e) { }
+}
+</script></body></html>
